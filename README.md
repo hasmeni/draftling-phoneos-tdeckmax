@@ -10,6 +10,25 @@ the status bar, the soft keys and its e-ink driver.
 
 Free and open source (MIT). Not for sale.
 
+## Screenshots
+
+Click a picture to see it full size.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c"><img src="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477"><img src="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15"><img src="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7"><img src="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c"><img src="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7"><img src="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021"><img src="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021" width="200" alt="Draftling Phone OS web page"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/8f0ebf2d-8a77-471e-8ff5-5c7b6efbe129"><img src="https://github.com/user-attachments/assets/8f0ebf2d-8a77-471e-8ff5-5c7b6efbe129" width="200" alt="The web page on a phone"></a></td>
+  </tr>
+</table>
+
 ## Features
 
 **The full list of functions, app by app, is in [docs/FEATURES.md](docs/FEATURES.md).** A summary:
@@ -66,9 +85,11 @@ Notes for this board:
 - The image uses **DIO** flash mode. The T-Deck MAX unit this was built on does not start a QIO image.
 - To go back to LilyGO's firmware, flash `MCore-MAX-USA.bin` (or `-EU`) at `0x0` with LilyGO's Spark tool
   or `esptool write-flash 0x0 MCore-MAX-USA.bin`.
-- **No firmware binaries are published**, only source code. A build contains a Bosch sensor firmware
-  image whose redistribution terms are not verified, and LGPL code from the Arduino core
-  ([THIRD_PARTY.md](THIRD_PARTY.md)). Build it yourself.
+- **Ready-made images** are on the [Releases](https://github.com/hasmeni/draftling-phoneos-tdeckmax/releases)
+  page: flash the `-merged.bin` at `0x0` with LilyGO's Spark tool or esptool. They are built with
+  `pio run -e release`, which leaves out the motion sensor: its support needs a Bosch firmware image whose
+  redistribution terms are not verified ([THIRD_PARTY.md](THIRD_PARTY.md)). A build of your own with
+  `pio run -e device` includes it. Images are made with `scripts\make_release.ps1 -Version x.y.z`.
 
 ## First start
 
