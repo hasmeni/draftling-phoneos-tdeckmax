@@ -1,99 +1,150 @@
-# Phone OS
+# Draftling Phone OS by Ironylabs
 
-A phone operating system that is 100 % open source: the firmware, the parents' page, the simulator
-and every document are in this repository under the MIT licence. It runs on an ESP32-S3 with an e-ink
-display, a 4G modem and GPS. What a device does is its configuration; the first device built with it is
-a distraction-free emergency phone for a child: call the family, read and write SMS, send the position
-at the press of a button, and nothing else. Only the people in the contact book can call or write to
-the child. The interface is multilingual: English, German and French ship with it, and anyone can add
-a language by writing one text file.
+A distraction-free writing and reading firmware for the **LilyGO T-Deck MAX** (ESP32-S3, 3.1" e-ink screen,
+keyboard, microSD card). Write Markdown documents, read EPUB books, keep an agenda, and manage your files from
+any phone or computer over Wi-Fi, on a device with no social media and no notifications.
 
-**Try it in the browser:** [paulwilke.github.io/Phone-OS](https://paulwilke.github.io/Phone-OS/) shows every
-screen of the device with its keys and its touch screen, in the five languages. The pictures are drawn
-by the simulator from this code on every push to `main`, so the page never drifts from the firmware
-([docs/process/site.md](docs/process/site.md)).
+It brings the ideas of [Draftling](https://github.com/clackups/draftling), the Markdown writerdeck, to the
+T-Deck MAX, built on [Phone OS](https://github.com/paulwilke/Phone-OS) and using its interface: the tiles,
+the status bar, the soft keys and its e-ink driver.
 
-The current version is in [VERSION](VERSION); what each release changed is in [CHANGELOG.md](CHANGELOG.md)
-and `docs/release-<major>.<minor>.md`. The LoRa radio is not part of the current release.
+Free and open source (MIT). Not for sale.
 
-Parents start with the user's guide: [English](docs/user-guide.md),
-[Deutsch](docs/de/benutzerhandbuch.md), [Français](docs/fr/guide-utilisateur.md).
+## Features
 
-## How it gets onto a device
+**On the device**
 
-Phone OS is not sold with a phone: you buy the board, download the code and flash it yourself over a
-USB cable. No soldering.
+| Tile | What it does |
+|---|---|
+| **Write** | Projects and Markdown documents on the SD card, in Draftling's folder layout. The editor styles Markdown as you type (headings, bold, italic, lists, quotes, code) and shows the markup on the cursor's line. Saves 3 seconds after you stop typing, when you leave, and with Save. Saving is safe against a pulled card or power loss |
+| **Books** | Reads EPUB, TXT and Markdown books from `/books`. Chapters laid out in pages, a table of contents, and your place in every book is remembered |
+| **Agenda** | The next 14 days from calendar files in `/calendar`: `.ics` exports from Google, iCloud or Outlook, or simple text lists you can write on the device. Recurring events, countdown reminders, birthdays with age, banners for what is on now |
+| **Wi-Fi** | A hotspot (`draftling`) or your home network, with the file manager at `http://draftling.local`. Stays on while charging |
+| **Clock** | Time from the mobile network, a GPS fix, or the internet while on Wi-Fi |
+| **Memo** | Voice memos to the SD card. **Not working yet**: recording and playback make no sound (see below) |
 
-1. **The board.** A LilyGO T-Deck Pro MAX (ESP32-S3, e-ink display, 4G modem, GPS), sold ready-made by
-   its maker and by electronics shops. It is the one board the firmware has been built and tested on so
-   far; Phone OS has no connection with LilyGO or with any shop. You also need a SIM card and a microSD
-   card. Another board needs its own platform code below the capabilities (`device/`); nothing above
-   them changes.
-2. **The code.** Clone this repository and install [PlatformIO Core](https://docs.platformio.org/page/core/installation.html)
-   (Python 3.11 or newer). That is the whole toolchain.
-3. **The card.** Format the microSD card FAT32 with an MBR partition table, copy the three files of
-   [config/examples/](config/examples/) into a folder `/config/` on it, and write your contacts and
-   settings into them: plain text files, one line per entry ([docs/configuration-reference.md](docs/configuration-reference.md)).
-4. **Flash.** Connect the device by USB and run `pio run -e device -t upload`. It takes about a minute;
-   then the device starts with your card. The first start has a step-by-step checklist,
-   [docs/hardware/bring-up.md](docs/hardware/bring-up.md), which also says what to do when the upload
-   stops after `Chip is ESP32-S3`.
+Also: switching off to deep sleep (a key or the side button wakes it), formatting an unreadable SD card on the
+device after two confirmations, and the interface in English, German, French, Czech and Slovak.
 
-**What is verified.** The logic is tested on a laptop (more than 2,500 host tests) and runs in a
-simulator; the firmware compiles and has run on the device since the first days of October 2026.
-Three words are kept apart everywhere: *compiled*, *tested on the host* and *verified on the device*.
-What was measured on the device is in [docs/hardware/hardware-lessons.md](docs/hardware/hardware-lessons.md), each entry of the
-[CHANGELOG](CHANGELOG.md) says whether its change is verified on the device or only tested on the host (several are
-not yet), the systematic pass is the checklist [docs/hardware/bring-up.md](docs/hardware/bring-up.md), whose date and result columns the owner
-has not filled in, and everything still to be done is in [docs/open-points.md](docs/open-points.md).
+**In the browser** (any phone, tablet or computer on the same Wi-Fi, no app needed)
 
-## Build, test, run
+- **Files**: upload, download, rename, delete, new folders, for files of any size.
+- **Preview**: pictures in grayscale, text and Markdown in the e-ink style, and **PDFs page by page**
+  (PDF.js, built into the firmware, so it works offline on the hotspot). Your last page is remembered.
+- **Write**: edit the device's documents in the browser with a live preview, in sans, serif or typewriter
+  font. Documents written in the browser appear on the device, and the other way round.
+- **Settings**: Wi-Fi networks (up to 4), time zone, and the rest of Phone OS's settings.
+- The whole page has the device's black-and-white e-ink look.
 
-Requires [PlatformIO Core](https://docs.platformio.org/page/core/installation.html) and Python 3.11 or newer.
+## What you need
+
+- A **LilyGO T-Deck MAX**.
+- A **microSD card** formatted **FAT32** with an **MBR** partition table (not exFAT, not GPT).
+  On Windows: File Explorer for cards up to 32 GB; Rufus or guiformat for larger ones.
+- A computer with [PlatformIO Core](https://docs.platformio.org/page/core/installation.html) and Python 3.11 or newer.
+- Optional: a SIM card (network time, Phone OS's phone functions).
+
+## Build and flash
 
 ```bash
-pio test -e native                  # the host tests of the C++ code
-pio run -e sim                      # the simulator: the application on fakes, with a console
-.pio/build/sim/program --script sim/scripts/smoke.txt   # a scenario; without --script it is interactive (docs/simulator.md)
-python3 scripts/make_demo.py        # pictures of every page in five languages and a click-through demo in out/demo/ (docs/process/demo.md)
-python3 scripts/make_site.py        # the web page around that demo, out/site/ (docs/process/site.md)
-pio run -e device                   # the firmware for the T-Deck Pro MAX; compile-only
-pio run -e device -t upload         # flashes the connected device: the owner does this, nobody else
+git clone https://github.com/hasmeni/draftling-phoneos-tdeckmax.git
+cd draftling-phoneos-tdeckmax
+pio run -e device                 # build
+pio run -e device -t upload       # flash over USB
 ```
 
-The checks that run before every commit are listed in [CONTRIBUTING.md](CONTRIBUTING.md); the first start of the
-device is the checklist [docs/hardware/bring-up.md](docs/hardware/bring-up.md).
+Before flashing, set your serial port in `platformio.ini` (`upload_port` and `monitor_port`, `COM33` here),
+or remove both lines to let PlatformIO find the device.
 
-## How the code is layered
+On Windows, `scripts\_build_and_check.ps1` runs the whole chain: it fetches the EPUB and PDF code, generates the
+strings, the web page and the assets, runs the layer and translation checks, and builds. The first build needs
+internet.
 
-| Directory | Holds | May know |
-|---|---|---|
-| `src/hal/` | the capabilities: interfaces named after what the software needs (clock, modem, power, positioning, files, ...) | nothing |
-| `src/app/`, `src/ui/` | the application (contact book, school time, SOS, messages) and the pages | `src/hal/` only; never a board or a driver |
-| `src/drivers/`, `src/board/` | the modem driver, the receiver parser, the chips of the board | `src/hal/` |
-| `src/config/`, `src/web/`, `src/boot/` | the configuration files, the parents' page, the one composition that the firmware and the simulator both run | the layers they need, as `scripts/check_layers.py` lists them |
-| `device/` | the firmware's platform code: the Arduino and ESP32 side of the seams | `src/` |
-| `sim/`, `testing/` | the simulator and the fakes of every capability | `src/` |
-| `lang/` | the catalogs: the device's words and the parents' page's words, in every language | |
+Notes for this board:
+- The image uses **DIO** flash mode. The T-Deck MAX unit this was built on does not start a QIO image.
+- To go back to LilyGO's firmware, flash `MCore-MAX-USA.bin` (or `-EU`) at `0x0` with LilyGO's Spark tool
+  or `esptool write-flash 0x0 MCore-MAX-USA.bin`.
+- **No firmware binaries are published**, only source code. A build contains a Bosch sensor firmware
+  image whose redistribution terms are not verified, and LGPL code from the Arduino core
+  ([THIRD_PARTY.md](THIRD_PARTY.md)). Build it yourself.
 
-The rules are enforced by `scripts/check_layers.py` ([docs/hardware/device.md](docs/hardware/device.md)). Every document is listed in
-[docs/README.md](docs/README.md), written from the code it covers.
+## First start
 
-## Rules this repository keeps
+1. Put the SD card in **while the device is off and unplugged**. The card is only looked for at start-up.
+2. Switch on. The start picture says "by Ironylabs".
+3. Open **Wi-Fi** (page 2) and choose **Access point**. The screen shows the hotspot's password and the
+   **web page password** (made by the device on a new card and kept in `/config/secrets.toml`).
+4. Join `draftling` from your phone and open `http://192.168.4.1`.
+5. In **Settings**, add your home Wi-Fi and your time zone (for example `America/New_York`), then restart.
+   From then on, choose **Home network** on the device and open `http://draftling.local`.
 
-- **English everywhere**: code, comments, documentation, commit messages. The only other
-  languages live in `lang/` (the interface) and `docs/<language-code>/` (translated documentation).
-- **Comments explain why**, not what.
-- **Every module has tests**, and a bug found gets a test that fails when the bug is put back.
-- **No leftovers**: no placeholder markers, no documentation of things that do not exist, no code that
-  nothing uses; open work is in [docs/open-points.md](docs/open-points.md) and nowhere else.
-- **No personal data**: example phone numbers and places are invented.
-- **Security limits are the owner's decision**, not a contributor's.
+## Using it
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to work on a change.
+**Writer keys**
 
-## License
+| Key | In the editor |
+|---|---|
+| letters, Alt/Sym + key | typed at the cursor |
+| Enter | new line; continues a list (`- `, `2. `, `> `) |
+| Backspace | delete before the cursor |
+| `$` / mic | cursor up / down |
+| Shift + `$` / Shift + mic | cursor left / right |
+| tap on the text | puts the cursor there |
+| Close / Save | save and leave / save now |
 
-MIT — see [LICENSE](LICENSE). Two things in the repository are under other terms, both listed in [THIRD_PARTY.md](THIRD_PARTY.md): the operator list of `src/drivers/ApnTable.cpp` is data from the Android Open Source Project under Apache-2.0 ([assets/licenses/LICENSE-Apache-2.0.txt](assets/licenses/LICENSE-Apache-2.0.txt)), and the letters of the display fonts are Adobe's Helvetica bitmap fonts under their own permission notice ([assets/fonts/LICENSE-Adobe-Helvetica.txt](assets/fonts/LICENSE-Adobe-Helvetica.txt)):
+**Reader:** mic, Enter or a tap on the right half turns forward; `$` or a tap on the left half turns back;
+Contents lists the chapters. A PDF can be converted to EPUB with [Calibre](https://calibre-ebook.com/) to read it on
+the device, or read in the browser's preview.
 
-Copyright 1984-1989, 1994 Adobe Systems Incorporated. Copyright 1988, 1994 Digital Equipment Corporation. Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries.
+**Agenda lists** (`/calendar/*.txt`), one event per line:
+
+```
+2026-12-24 Christmas Eve
+2026-12-24 18:00-20:00 Dinner
+2026-12-27..2026-12-30 Ski trip
+2026-12-31 Party | agenda-countdown:7
+1990-03-05 yearly Ada (1990)
+```
+
+**The card:**
+
+```
+/MyDrafts/draft-1.md     one folder per project
+/books/                  EPUB, TXT and MD books; reading.pos keeps your place
+/calendar/               .ics files and .txt event lists
+/memos/                  voice memos
+/config/  /lang/         settings, passwords, translations
+```
+
+Names may use letters, digits, `.`, `_` and `-` (no spaces), at most 64 characters per path.
+
+## Status
+
+Every feature above has been tested on a T-Deck MAX, except the voice memos.
+
+- **Voice memos:** nothing is heard. It is not yet known whether the microphone, the speaker or both fail.
+- **Host tests** (`pio test -e native`) were not run for the variant's changes, and the home screen's
+  reference pictures are out of date because of the new tiles.
+- A keyboard key waking the device from switch-off is not confirmed; the side button works.
+
+Details, design notes and the open points: [DRAFTLING_VARIANT.md](DRAFTLING_VARIANT.md).
+
+Ideas for later: sending PDFs to the device as books, a Wi-Fi setup screen on the device, word count and a
+daily goal, snapshots and a trash folder, weather.
+
+## Credits and licences
+
+- **[Phone OS](https://github.com/paulwilke/Phone-OS)** by Paul Wilke and the Phone OS contributors: the base
+  of this firmware (MIT). Its original README is kept in [docs/PHONE_OS_README.md](docs/PHONE_OS_README.md).
+- **[Draftling](https://github.com/clackups/draftling)** by clackups: the Markdown parser and the EPUB reader (MIT).
+- **[PDF.js](https://github.com/mozilla/pdf.js)** by Mozilla: the PDF preview (Apache-2.0).
+- **Espressif**: the ES8311 codec settings (Apache-2.0). **LilyGO**: the board's pin map (MIT).
+- The display fonts are Adobe's Helvetica bitmap fonts under their own permission notice: Copyright 1984-1989,
+  1994 Adobe Systems Incorporated. Copyright 1988, 1994 Digital Equipment Corporation. Helvetica is a trademark of
+  Linotype-Hell AG and/or its subsidiaries.
+
+The repository is under the MIT licence ([LICENSE](LICENSE)). Everything from other projects, with its licence,
+is listed in [THIRD_PARTY.md](THIRD_PARTY.md); how the variant keeps clear of code it may not use is in
+[LICENSING_NOTES.md](LICENSING_NOTES.md).
+
+Not affiliated with LilyGO, Phone OS or Draftling.
