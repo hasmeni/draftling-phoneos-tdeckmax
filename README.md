@@ -12,6 +12,8 @@ Free and open source (MIT). Not for sale.
 
 ## Features
 
+**The full list of functions, app by app, is in [docs/FEATURES.md](docs/FEATURES.md).** A summary:
+
 **On the device**
 
 | Tile | What it does |
