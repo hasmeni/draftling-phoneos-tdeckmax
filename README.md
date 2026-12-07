@@ -3,7 +3,7 @@
 A distraction-free writing and reading firmware for the **LilyGO T-Deck MAX** (ESP32-S3, 3.1" e-ink screen,
 keyboard, microSD card). Write Markdown documents, read EPUB books, keep an agenda, and manage your files from
 any phone or computer over Wi-Fi, on a device with no social media and no notifications.
-
+NOTE: Ensure you have a far32 formatted sd card in your device. on first use when attempting to write a new note you will be presented with a massage to format your sd. 
 It brings the ideas of [Draftling](https://github.com/clackups/draftling), the Markdown writerdeck, to the
 T-Deck MAX, built on [Phone OS](https://github.com/paulwilke/Phone-OS) and using its interface: the tiles,
 the status bar, the soft keys and its e-ink driver.
