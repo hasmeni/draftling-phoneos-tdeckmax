@@ -1,0 +1,19 @@
+.pio/
+.vscode/
+__pycache__/
+*.bin
+*.elf
+ci-report/
+.privacy-denylist
+.publish/
+private/
+out/
+.claude/
+.DS_Store
+# Draftling variant: the full-flash backup of this unit (device identity, Wi-Fi data) and the build's scratch files
+backup/
+scripts/_*.txt
+scripts/build_result.txt
+scripts/build_result.txt.part
+scripts/build_full*.txt
+*.part

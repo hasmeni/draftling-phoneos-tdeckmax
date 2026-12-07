@@ -1,0 +1,8 @@
+{
+  "name": "draftling_epub",
+  "version": "1.0.0",
+  "description": "EPUB reading from Draftling (MIT, clackups)",
+  "license": "MIT",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+<style>
+  :root { color-scheme: light dark; --paper: #e6e6dc; --ink: #1a1a18; --line: #8884; --accent: #1a1a18; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+  header, main { max-width: 56rem; margin: 0 auto; padding: 0.75rem 1rem; }
+  header { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 1.25rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+  p { margin: 0.25rem 0; }
+  .stage { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+  figure { margin: 0; }
+  img { display: block; width: 240px; height: 320px; image-rendering: pixelated; border: 1px solid var(--line); background: var(--paper); }
+  img.touch { cursor: pointer; }
+  @media (min-width: 40rem) { img { width: 360px; height: 480px; } }
+  .keys { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; max-width: 360px; }
+  button, select { font: inherit; padding: 0.4rem 0.7rem; min-height: 2.5rem; border: 1px solid var(--line); border-radius: 6px;
+    background: ButtonFace; color: ButtonText; cursor: pointer; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible, select:focus-visible { outline: 3px solid Highlight; outline-offset: 1px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+  .note { opacity: 0.75; }
+</style>
+<header>
+  <h1 id="title"></h1>
+  <label><span id="languageLabel"></span> <select id="language"></select></label>
+</header>
+<main>
+  <p id="intro"></p>
+  <div class="stage">
+    <figure>
+      <img id="picture" alt="">
+      <div class="keys" id="keys"></div>
+      <p class="note" id="status"></p>
+    </figure>
+    <section>
+      <button id="start"></button>
+      <button id="walk" hidden></button>
+      <h2 id="scenesTitle"></h2>
+      <ul id="scenes"></ul>
+    </section>
+  </div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const KEYS = ["up", "down", "select", "back", "home", "inbox", "compose"];
+const $ = (id) => document.getElementById(id);
+// The language: the address first (?lang=de, so that a link from the web page keeps its language), then the
+// browser's, then English, which every build has; the first catalog is a fallback for a build without English.
+// What is used is the code of the catalog that was found, never the string of the address itself.
+const known = (code) => data.languages.find((l) => l.code === code);
+const asked = new URLSearchParams(location.search).get("lang") || "";
+const browser = (navigator.language || "").slice(0, 2);
+let lang = (known(asked) || known(browser) || known("en") || data.languages[0]).code;
+// The graph is one over every state of every language: the Language screen leads from one language into another, and
+// each state's picture is in its own language (node.lang), not necessarily the page's. A language starts at its own state.
+const startOf = (code) => data.graph.starts[code];
+let node = startOf(lang);
+let scene = null;
+let timer = null;
+
+const words = (key, values) => {
+  let text = data.words[lang][key] || key;
+  for (const name of Object.keys(values || {})) text = text.replace("{" + name + "}", values[name]);
+  return text;
+};
+const outgoing = (key) => data.graph.edges.find((e) => e.from === node && e.key === key);
+const waiting = () => data.graph.edges.find((e) => e.from === node && e.wait);
+const taps = () => (scene ? [] : data.graph.edges.filter((e) => e.from === node && e.tap));
+const tapAt = (x, y) => taps().find((e) => x >= e.tap.x && x < e.tap.x + e.tap.w && y >= e.tap.y && y < e.tap.y + e.tap.h);
+const sceneTitle = (id) => words("demo.scene-" + id);
+
+// A screen that ends by itself (the self-test's key test) goes on when its time has passed, as the device does; every
+// move of the page is the child pressing something, which starts the time again.
+function arm() {
+  clearTimeout(timer);
+  timer = null;
+  const edge = scene ? null : waiting();
+  if (edge) timer = setTimeout(() => { node = edge.to; show(); }, edge.wait * 1000);
+}
+
+function show() {
+  arm();
+  document.documentElement.lang = lang;
+  document.title = words("demo.title");
+  $("title").textContent = words("demo.title");
+  $("intro").textContent = words("demo.intro");
+  $("languageLabel").textContent = words("demo.language");
+  $("start").textContent = words("demo.start-over");
+  $("walk").textContent = words("demo.back-to-walk");
+  $("scenesTitle").textContent = words("demo.scenes");
+  const picture = $("picture");
+  if (scene) {
+    picture.src = encodeURIComponent(lang) + "/scene-" + encodeURIComponent(scene) + ".png";
+    picture.alt = sceneTitle(scene);
+    $("status").textContent = sceneTitle(scene);
+  } else {
+    const current = data.graph.nodes[node];
+    picture.src = encodeURIComponent(current.lang) + "/n" + encodeURIComponent(node) + ".png";
+    picture.alt = words("demo.state", { n: node + 1, total: data.graph.nodes.length });
+    $("status").textContent = picture.alt;
+  }
+  picture.className = taps().length ? "touch" : "";
+  $("walk").hidden = !scene;
+  const keys = $("keys");
+  keys.textContent = "";
+  for (const key of KEYS) {
+    const button = document.createElement("button");
+    button.textContent = words("demo.key-" + key);
+    const edge = scene ? null : outgoing(key);
+    button.disabled = !edge;
+    if (edge) button.addEventListener("click", () => { node = edge.to; show(); });
+    keys.appendChild(button);
+  }
+  const list = $("scenes");
+  list.textContent = "";
+  for (const id of data.scenes) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.textContent = sceneTitle(id);
+    button.addEventListener("click", () => { scene = id; show(); });
+    item.appendChild(button);
+    list.appendChild(item);
+  }
+}
+
+const select = $("language");
+for (const l of data.languages) {
+  const option = document.createElement("option");
+  option.value = l.code;
+  option.textContent = l.native;
+  select.appendChild(option);
+}
+select.value = lang;
+// Another language is another device, started in it: its words and its own start state (not this state's picture in
+// words that are not on it; the device's own language is the Language screen's to change).
+select.addEventListener("change", () => { lang = select.value; node = startOf(lang); show(); });
+$("start").addEventListener("click", () => { node = startOf(lang); scene = null; show(); });
+$("picture").addEventListener("click", (ev) => {
+  const picture = $("picture");
+  const edge = tapAt(Math.floor(ev.offsetX * 240 / picture.clientWidth), Math.floor(ev.offsetY * 320 / picture.clientHeight));
+  if (edge) { node = edge.to; show(); }
+});
+$("walk").addEventListener("click", () => { scene = null; show(); });
+show();
+</script>

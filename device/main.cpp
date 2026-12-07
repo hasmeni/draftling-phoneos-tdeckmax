@@ -1,0 +1,422 @@
+// The firmware: the capabilities of the board wired into boot::Runtime exactly as sim/main.cpp wires the
+// fakes into it for the simulator (docs/hardware/device.md). The loop is the host's duties that only hardware can do:
+// read the keys and the touch, run the modem and the receiver, feed the clock, carry out the power logic's
+// decision on sleeping, restart and switch off when asked, and answer a request to start the radio with
+// "not available": this firmware has no radio.
+//
+// The USB console is the processor's own USB port. Opening the serial port from a computer resets the ESP32,
+// and nothing here waits for a computer to open it: output that nobody takes is dropped.
+
+#include <Arduino.h>
+#include <WiFi.h>
+#include <Wire.h>
+#include <esp_sntp.h>
+#include <esp_system.h>
+#include <time.h>
+
+#include <memory>
+
+#include <boot/Runtime.h>
+#include <board/BatteryDiagnostic.h>
+#include <board/BoardGnss.h>
+#include <board/BoardHaptic.h>
+#include <board/BoardMotion.h>
+#include <board/BoardPower.h>
+#include <board/BoardTcpServer.h>
+#include <board/BoardWifi.h>
+#include <board/Console.h>
+#include <board/Cst66xx.h>
+#include <board/DeviceClock.h>
+#include <board/EinkDisplay.h>
+#include <board/GDEQ031T10Profile.h>
+#include <board/EpdWire.h>
+#include <board/KeyboardDecoder.h>
+#include <board/LoopStats.h>
+#include <board/LowVoltageGuard.h>
+#include <board/ModemTransport.h>
+#include <board/PinMap.h>
+#include <board/PowerUp.h>
+#include <board/SdCard.h>
+#include <board/SdConfigStore.h>
+#include <board/EnergyLog.h>
+#include <board/SdEventLog.h>
+#include <board/SdMessageLog.h>
+#include <board/Tca8418.h>
+#include <board/TimeSync.h>
+#include <config/ConfigLoader.h>
+#include <drivers/A7682EDriver.h>
+#include <ui/Splash.h>
+
+#include <board/Es8311.h>
+
+#include "Esp32Audio.h"
+#include "Esp32EpubReader.h"
+#include "Esp32Bhi260Hub.h"
+#include "Esp32Delay.h"
+#include "Esp32GaugeWriter.h"
+#include "Esp32Gpio.h"
+#include "Esp32I2cBus.h"
+#include "Esp32Millis.h"
+#include "Esp32SdVolume.h"
+#include "Esp32SpiPort.h"
+#include "Esp32TcpListener.h"
+#include "Esp32UartPort.h"
+#include "Esp32UsbPort.h"
+#include "Esp32WifiRadio.h"
+#include "FlashAssets.h"
+#include "SerialLog.h"
+#include "ShippedCatalogs.h"
+#include "Sleep.h"
+
+namespace {
+
+// ---- what needs no configuration ----------------------------------------------------------------------------
+Esp32I2cBus i2cBus;
+Esp32Gpio gpio;
+Esp32Delay delays;
+Esp32Millis millisSource;
+SerialLog serialLog;
+board::DeviceClock deviceClock(millisSource);
+
+board::Xl9555 expander(i2cBus);
+board::Charger charger(i2cBus);
+board::FuelGauge gauge(i2cBus);
+Esp32GaugeWriter gaugeWriter;
+
+// The card and what lives on it. Without a card the device runs on its defaults and says so; the log goes to
+// the console in every case and waits in memory for the card.
+Esp32SdVolume sdVolume;
+board::SdCard sdCard(sdVolume, gpio, delays);
+board::SdEventLog eventLog(sdCard, deviceClock, &serialLog);
+board::EnergyLog energyLog(sdCard, gauge, deviceClock);
+board::SdConfigStore configStore(sdCard);
+board::SdMessageLog messageLog(sdCard);
+
+board::Tca8418 keyboard(i2cBus, delays);
+board::KeyboardDecoder keyboardDecoder;
+board::Cst66xxTouch touch(i2cBus, delays);
+board::TouchDecoder touchDecoder;
+board::Drv2605 hapticDriver(i2cBus);
+board::BoardHaptic haptic(hapticDriver, expander, deviceClock, delays);
+Esp32Bhi260Hub motionHub;
+board::BoardMotion motion(expander, motionHub, delays);
+
+// The pins are given from the processor's side: it receives on the line the modem transmits on.
+Esp32UartPort modemUart(Serial1, 115200, board::pin::kModemUartRx, board::pin::kModemUartTx, 4096);  // D-41
+Esp32UartPort gnssUart(Serial2, 38400, board::pin::kGnssUartRx, board::pin::kGnssUartTx);
+board::ModemTransport modemTransport(modemUart, expander, gpio, delays, millisSource, eventLog);
+board::TimeSync timeSync(deviceClock, eventLog);
+
+// The panel, driven with the GDEQ031T10 profile (docs/hardware/device-display.md). A build without a profile says so at
+// start and does not drive the panel.
+Esp32SpiPort displaySpi;
+board::EpdWire displayWire(displaySpi, gpio, delays);
+board::EinkDisplay display(displayWire, &board::gdeq031t10Profile(), millisSource, eventLog);
+
+// Draftling variant: the ES8311 codec for the voice memos (device/Esp32Audio.h).
+board::Es8311 codec(i2cBus, delays);
+Esp32Audio audio(codec, expander);
+// Draftling variant: EPUB books (device/Esp32EpubReader.h, Draftling's code in lib/draftling_epub).
+Esp32EpubReader epubReader;
+
+Esp32WifiRadio wifiRadio;
+board::BoardWifi wifi(wifiRadio);
+Esp32TcpListener tcpListener;
+board::BoardTcpServer tcpServer(tcpListener);
+FlashAssets flashAssets;
+
+i18n::Translator translator;
+std::string firmwareVersion;
+
+// ---- what needs the configuration: made in setup() once the card has been read ---------------------------------
+std::unique_ptr<A7682EDriver> modem;
+std::unique_ptr<board::BoardPower> power;
+std::unique_ptr<board::BoardGnss> gnss;
+std::unique_ptr<boot::Runtime> runtime;
+int batteryMah = board::kDefaultBatteryMah;
+bool powerOffLogged = false;
+bool lowVoltageOff = false;           // the switch-off was asked by the guard, not by a person
+board::LowVoltageGuard lowVoltageGuard;
+board::LoopStats loopStats;
+uint32_t lastVoltageCheckMs = 0;
+const char* const kBoardName = "T-Deck MAX";   // on the status page and the splash picture
+const char* const kProjectName = "Draftling Phone OS";   // on the splash picture; never shortened, it wraps
+const char* const kBrandLine = "by Ironylabs";            // under the version on the start-up picture
+
+// What the console asks of the device.
+class Host : public board::ConsoleHost {
+public:
+  void restart() override {
+    Serial.flush();
+    delay(200);
+    ESP.restart();
+  }
+  bool sendText(const std::string& phone, const std::string& text) override { return runtime && runtime->core().send(phone, text); }
+  bool handleWeb(const std::vector<uint8_t>& request, std::string& response) override {
+    if (!runtime) return false;
+    char head[512];
+    const char* body = nullptr;
+    size_t bodyLength = 0;
+    const size_t headLength = runtime->web().handleRaw(request.data(), request.size(), millis() / 1000, head, sizeof(head), &body, &bodyLength);
+    if (headLength == 0) return false;
+    response.assign(head, headLength);
+    if (bodyLength) response.append(body, bodyLength);
+    return true;
+  }
+  std::vector<std::string> batteryReport() override {
+    return board::formatBatteryDiagnostic(board::readBatteryDiagnostic(gauge, charger), batteryMah);
+  }
+};
+Host consoleHost;
+Esp32UsbPort usbPort;
+board::Console console(usbPort, configStore, consoleHost, millisSource, delays);
+
+void drainModemLog() {
+  std::string line;
+  while (modem && modem->pollLog(line)) eventLog.log(line);
+}
+
+// Draftling variant: internet time. While Wi-Fi is joined to a network (not the device's own hotspot), SNTP asks
+// pool.ntp.org, and again every hour; each answer is offered to the time sync like a satellite time. Without a SIM
+// and without a GPS fix this is the only way the device learns the date (the agenda needs it). The zone is the
+// one of settings.toml ([time] timezone), else the network's, else UTC.
+volatile bool sntpAnswered = false;
+bool sntpStarted = false;
+
+void offerInternetTime() {
+  if (!sntpStarted) {
+    if (WiFi.status() != WL_CONNECTED) return;
+    sntp_set_time_sync_notification_cb([](struct timeval*) { sntpAnswered = true; });
+    configTime(0, 0, "pool.ntp.org", "time.google.com");
+    sntpStarted = true;
+    eventLog.log("Clock: asking the internet for the time (SNTP)");
+    return;
+  }
+  if (!sntpAnswered) return;
+  sntpAnswered = false;
+  timeSync.offerInternet((uint32_t)time(nullptr));
+}
+
+void offerTimes() {
+  at::NetworkTime networkTime;
+  if (modem && modem->networkTime(networkTime)) timeSync.offerNetwork(networkTime.epochUtc, networkTime.tzOffsetMinutes);
+  GnssFix fix;
+  if (gnss && gnss->readFix(fix) && fix.valid && fix.utc) timeSync.offerSatellite(fix.utc);
+  offerInternetTime();
+}
+
+void readKeys() {
+  board::KeyEvent key;
+  ui::Input in;
+  while (keyboard.next(key))
+    if (keyboardDecoder.decode(key, in)) runtime->input(in, millis());
+  board::cst66xx::Report report;
+  if (touch.poll(report) && touchDecoder.decode(report, in)) runtime->input(in, millis());
+}
+
+// The power logic asked to switch off: the modem says goodbye to the network first, then the rails and the battery.
+// Seen on the device 2026-10-08 (4.1.0): the picture of the page stayed after switching off (e-ink keeps it), so a
+// device that was off looked on; and a switch-off the cable refuses was asked again at every pass of the loop, the
+// modem shut down each time, and nobody was told. Fix host-tested where it can be (ui::drawSplash, the core's
+// refusal); the order below is to be verified on the device.
+void powerOff() {
+  const char* const reason = board::switchOffWordKey(lowVoltageOff);
+  // A cable keeps the board alive whatever the battery switch does: refuse before anything is shut down.
+  if (power->externalPower()) {
+    runtime->core().notePowerOffFailed();   // the notice says "only without cable", the log says why
+    return;
+  }
+  if (!powerOffLogged) {
+    powerOffLogged = true;
+    eventLog.log("Power: switching off");
+  }
+  display.beginFrame();
+  ui::drawSplash(display, kProjectName, kBoardName, "Version " + firmwareVersion,
+                 runtime->translator().get(reason));
+  display.endFrame();
+  modem->shutdown();
+  for (int i = 0; i < 200 && modem->state() != ModemState::Off; ++i) {
+    modem->poll();
+    drainModemLog();
+    delay(50);
+  }
+  if (!lowVoltageOff) {
+    // Draftling variant: a person switched off. The battery stays connected and the processor sleeps deep, so
+    // that a key or the switch on the case starts the device again (device/Sleep.h); the card's log is written
+    // first. The guard's switch-off below still disconnects the battery: a nearly empty cell must not feed even
+    // a sleeping board.
+    power->switchOffConsumers();
+    eventLog.log("Power: deep sleep until a key is pressed");
+    eventLog.flush();
+    deepSleepUntilKey([] {
+      board::KeyEvent ignored;
+      while (keyboard.next(ignored)) {
+      }
+      return gpio.read(board::pin::kKeyboardInterrupt);
+    });
+  }
+  if (!power->powerOff()) {
+    // The charger did not take the command: the modem is down, so the device starts again rather than stay on
+    // without a network behind a picture that says it is off.
+    eventLog.log("Power: the charger did not switch off; restarting");
+    consoleHost.restart();
+  }
+}
+
+}  // namespace
+
+void setup() {
+  // Draftling variant: after the deep sleep of a switch-off the keyboard's line is still an RTC pin; give it back
+  // to the ordinary GPIO matrix before board::powerUp sets it up (device/Sleep.h).
+  if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) rtc_gpio_deinit((gpio_num_t)board::pin::kKeyboardInterrupt);
+  // The default transmit buffer (256 bytes) is what a long console answer runs into; a larger one lets most
+  // answers go out in one piece. Must come before begin(), which only creates the default one when none exists.
+  Serial.setTxBufferSize(4096);
+  Serial.setRxBufferSize(4096);   // the default of 256 bytes overflowed when a computer wrote a file: the loop reads the port once in about 56 ms
+  Serial.begin(115200);
+  Serial.setTxTimeoutMs(0);  // never wait for a computer to read the console
+  Wire.begin(board::pin::kI2cSda, board::pin::kI2cScl);
+  Wire.setClock(100000);
+  const bool up = board::powerUp(expander, gpio, delays);
+  serialLog.log(std::string("Board: expander ") + (expander.ready() ? "answers" : "silent: modem, radio, receiver and motor stay off") +
+                (up ? ", started" : ", started with errors"));
+
+  // The card first: what the other parts say about themselves is then written to it.
+  boardSpi();  // starts the one SPI bus before anything on it is asked
+  sdCard.begin(eventLog);
+  // The idle level of the three wake lines, with the pull-ups of board::powerUp in place: a line that idles low
+  // is armed to wake on high (device/Sleep.h, D-34), and this line says which it is, on the cable too.
+  eventLog.log(std::string("Wake lines: keyboard ") + (gpio.read(board::pin::kKeyboardInterrupt) ? "high" : "low") +
+               ", touch " + (gpio.read(board::pin::kTouchInterrupt) ? "high" : "low") +
+               ", ring " + (gpio.read(board::pin::kModemRing) ? "high" : "low"));
+  configStore.recover();
+  const config::ConfigLoader::Result loaded = config::ConfigLoader(configStore).load();
+  batteryMah = loaded.profile.batteryCapacityMah;
+
+  A7682EDriver::Config modemConfig;
+  modemConfig.apn = loaded.profile.modemApn;
+  modemConfig.simPin = loaded.simPin;
+  modem.reset(new A7682EDriver(modemTransport, modemConfig));
+  power.reset(new board::BoardPower(expander, gpio, charger, gauge, *modem));
+  power->setClock(millisSource);   // one reading of the battery chips a second serves every question (D-31)
+  gnss.reset(new board::BoardGnss(*power, gnssUart, deviceClock));
+
+  power->begin((uint16_t)batteryMah, gaugeWriter, eventLog);
+  eventLog.log(keyboard.begin() ? "Keyboard: answers" : "Keyboard: does not answer");
+  eventLog.log(touch.begin() ? "Touch: CST66xx found" : "Touch: not found or not a CST66xx");
+  motion.begin();
+  modemUart.begin();
+  gnssUart.begin();
+  modemTransport.begin();
+  display.begin();
+  // The device's own picture while the rest starts, as 3.x showed it; no words, the catalogs come next.
+  display.beginFrame();
+  ui::drawSplash(display, kProjectName, kBoardName, "Version " + shipped::version(), kBrandLine);
+  display.endFrame();
+
+  shipped::load(translator, [](const std::string& line) { eventLog.log(line); });
+  firmwareVersion = shipped::version();
+  runtime.reset(new boot::Runtime(
+      boot::Capabilities{deviceClock, *power, *modem, *gnss, haptic, eventLog, configStore, wifi, tcpServer, flashAssets, display,
+                         [] { return (uint32_t)esp_random(); }, firmwareVersion.c_str(), nullptr, &motion, kBoardName, &messageLog,
+                         [] { return sdCard.format(eventLog); }, &audio, &epubReader},
+      translator, millis()));
+  // The named zone of settings.toml is in force when the time sync writes its line about a new time.
+  timeSync.setZoneRule([](uint32_t epoch, int fallback) { return runtime ? runtime->core().zoneOffsetMinutes(epoch, fallback) : fallback; });
+  power->setEnabled(PowerDomain::Cellular, true);
+  eventLog.log("Boot: the runtime runs, firmware " + firmwareVersion);
+}
+
+// Times a part of the loop pass for the statistics line (decisions D-20, D-25).
+struct SectionTimer {
+  board::LoopStats::Section id;
+  uint32_t start;
+  explicit SectionTimer(board::LoopStats::Section section) : id(section), start(micros()) {}
+  ~SectionTimer() { loopStats.section(id, micros() - start); }
+};
+
+void loop() {
+  using Section = board::LoopStats::Section;
+  const uint32_t now = millis();
+  const uint32_t passStartUs = micros();
+  {
+    SectionTimer timer(Section::Console);
+    sdCard.poll(now, eventLog);
+    eventLog.flush();
+    console.poll();
+  }
+  {
+    SectionTimer timer(Section::Keys);
+    readKeys();
+  }
+  {
+    SectionTimer timer(Section::Modem);
+    modem->poll();
+    drainModemLog();
+    offerTimes();
+    haptic.service();
+  }
+
+  {
+    SectionTimer timer(Section::Housekeeping);
+    // The cell is protected by the firmware (D-5): a minute below the limit on the battery switches off.
+    if (now - lastVoltageCheckMs >= 5000) {
+      lastVoltageCheckMs = now;
+      const int mv = power->batteryMillivolts();
+      const bool onBattery = !power->externalPower();
+      if (!onBattery) lowVoltageOff = false;   // a switch-off the cable refused is asked again after the next discharge
+      if (lowVoltageGuard.update(now, mv, onBattery) && !lowVoltageOff) {
+        lowVoltageOff = true;
+        eventLog.log("Battery: " + std::to_string(mv) + " mV for a minute, switching off to protect the cell");
+        runtime->core().requestPowerOff();
+      }
+    }
+  }
+
+  PowerDecision decision;
+  {
+    SectionTimer timer(Section::Step);
+    decision = runtime->step(now);
+  }
+
+  {
+    SectionTimer timer(Section::Housekeeping);
+    // One reading of the battery every ten minutes (docs/hardware/energy-log.md). The cable is asked only when a line is due.
+    if (energyLog.due(now))
+      energyLog.record(now, power->externalPower() ? board::EnergyState::Cable
+                            : decision.modemShouldSleep ? board::EnergyState::ModemSleep
+                                                        : board::EnergyState::Awake);
+
+    // The radio is not part of this firmware: a request to start it is answered with "not available".
+    if (runtime->core().takeRadioStartRequest()) eventLog.log("Radio: not available in this firmware");
+    if (runtime->core().powerOffRequested()) powerOff();
+    if (runtime->restartRequested()) consoleHost.restart();
+  }
+
+  // The pass is timed without the sleep or the pause that ends it (decisions D-20, D-25; docs/hardware/device-console.md).
+  const uint32_t workUs = micros() - passStartUs;
+  uint32_t sleptMs = 0;
+  if (decision.cpuMaySleep && !haptic.busy() && decision.cpuSleepMs > 0) {
+    const uint32_t before = millis();
+    const SleepReport report = lightSleep(decision.cpuSleepMs);
+    // A sleep that nothing ended did not happen: the processor went down and came up at once (a wake line already
+    // at its level), which the night of 2026-10-14 counted as 23 % asleep at 105 mA. Only the timer or a line
+    // ending it is sleep.
+    sleptMs = report.cause == board::LoopStats::WakeCause::Other ? 0 : millis() - before;
+    loopStats.sleep(report.lowBefore, report.cause);
+  } else {
+    delay(5);
+  }
+  loopStats.pass(now, workUs, sleptMs, decision.cpuMaySleep);
+  if (loopStats.due(millis())) eventLog.log(loopStats.takeLine(millis()));
+  // Bytes from the modem lost in the receive queue (D-41): at most one line a minute, with the count. None is
+  // expected with the larger queue; the line is what tells whether it is large enough.
+  static uint32_t uartOverflows = 0;
+  static uint32_t uartReportedMs = 0;
+  uartOverflows += modemUart.takeOverflows();
+  if (uartOverflows > 0 && millis() - uartReportedMs >= 60000) {
+    eventLog.log("Modem UART: receiving failed " + std::to_string(uartOverflows) + " times, the buffer overflowed and bytes were lost");
+    uartOverflows = 0;
+    uartReportedMs = millis();
+  }
+}
