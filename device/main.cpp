@@ -51,7 +51,13 @@
 
 #include "Esp32Audio.h"
 #include "Esp32EpubReader.h"
+// Draftling variant: the release build leaves the motion sensor out, and with it Bosch's firmware image
+// (device/NoMotionHub.h, THIRD_PARTY.md).
+#ifdef DRAFTLING_NO_MOTION
+#include "NoMotionHub.h"
+#else
 #include "Esp32Bhi260Hub.h"
+#endif
 #include "Esp32Delay.h"
 #include "Esp32GaugeWriter.h"
 #include "Esp32Gpio.h"
@@ -98,7 +104,13 @@ board::Cst66xxTouch touch(i2cBus, delays);
 board::TouchDecoder touchDecoder;
 board::Drv2605 hapticDriver(i2cBus);
 board::BoardHaptic haptic(hapticDriver, expander, deviceClock, delays);
+#ifdef DRAFTLING_NO_MOTION
+NoMotionHub motionHub;
+constexpr bool kHasMotion = false;   // no Motion tile
+#else
 Esp32Bhi260Hub motionHub;
+constexpr bool kHasMotion = true;
+#endif
 board::BoardMotion motion(expander, motionHub, delays);
 
 // The pins are given from the processor's side: it receives on the line the modem transmits on.
@@ -318,7 +330,7 @@ void setup() {
   firmwareVersion = shipped::version();
   runtime.reset(new boot::Runtime(
       boot::Capabilities{deviceClock, *power, *modem, *gnss, haptic, eventLog, configStore, wifi, tcpServer, flashAssets, display,
-                         [] { return (uint32_t)esp_random(); }, firmwareVersion.c_str(), nullptr, &motion, kBoardName, &messageLog,
+                         [] { return (uint32_t)esp_random(); }, firmwareVersion.c_str(), nullptr, kHasMotion ? &motion : nullptr, kBoardName, &messageLog,
                          [] { return sdCard.format(eventLog); }, &audio, &epubReader},
       translator, millis()));
   // The named zone of settings.toml is in force when the time sync writes its line about a new time.

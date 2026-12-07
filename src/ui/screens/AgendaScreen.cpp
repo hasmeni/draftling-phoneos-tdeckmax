@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <string_view>
 
-#include "app/Calendar.h"
 #include "ui/PageTitle.h"
 #include "ui/Text.h"
 #include "ui/Wording.h"
@@ -34,9 +33,9 @@ void AgendaScreen::reload() {
 std::string AgendaScreen::dayHeading(int64_t day) {
   static const char* const kDays[7] = {"weekday.mon", "weekday.tue", "weekday.wed", "weekday.thu",
                                        "weekday.fri", "weekday.sat", "weekday.sun"};
-  const calendar::Civil c = calendar::civilFromDays(day);
-  const std::string weekday = t().get(kDays[((calendar::weekday(day) % 7) + 7) % 7]);
-  const std::string date = t().get("status.date", {{"weekday", weekday.c_str()}, {"month", c.month}, {"day", c.day}});
+  const agenda::Date d = Agenda::dateOf(day);
+  const std::string weekday = t().get(kDays[((d.weekday % 7) + 7) % 7]);
+  const std::string date = t().get("status.date", {{"weekday", weekday.c_str()}, {"month", d.month}, {"day", d.day}});
   if (day == view_.today) return t().get("agenda.today") + " \xC2\xB7 " + date;
   if (day == view_.today + 1) return t().get("agenda.tomorrow") + " \xC2\xB7 " + date;
   return date;

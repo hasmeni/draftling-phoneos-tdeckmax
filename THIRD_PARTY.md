@@ -42,6 +42,8 @@ The `.bdf` files are the upstream files except for one comment line, from which 
 
 **No binary that contains the Bosch firmware image is handed out (decision D-23); its redistribution terms have not been verified.** The image is fetched by the build as part of SensorLib; nothing of it is committed here, and a binary of the `device` environment must not be published or handed to others.
 
+**Draftling variant, release images:** the binaries on the GitHub releases are built from the `release` environment (`pio run -e release`, `scripts/make_release.ps1`), which leaves the motion sensor out (`DRAFTLING_NO_MOTION`, `device/NoMotionHub.h`), so the image is not compiled. The script stops when a symbol of the image is in the firmware (`xtensa-esp32s3-elf-nm`). Those binaries contain LGPL code of the Arduino core (below): the release notes name it, point to its source, and this repository's source with `pio run -e release` lets anyone build the firmware again with a changed core. The release notes (`docs/RELEASE_NOTES_TEMPLATE.md`) carry the notices of the works in the binary.
+
 ### Platform of the firmware, fetched by the firmware build
 
 | Work | Licence | Used for |

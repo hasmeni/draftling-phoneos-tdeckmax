@@ -678,6 +678,16 @@ std::string withAge(const std::string& title, int64_t day) {
 
 }  // namespace
 
+agenda::Date Agenda::dateOf(int64_t day) {
+  const calendar::Civil c = calendar::civilFromDays(day);
+  agenda::Date d;
+  d.year = c.year;
+  d.month = c.month;
+  d.day = c.day;
+  d.weekday = calendar::weekday(day);
+  return d;
+}
+
 agenda::View Agenda::build(uint32_t nowUtc, int offsetMinutes, int days) {
   agenda::View view;
   const calendar::LocalTime now = calendar::toLocal((int64_t)nowUtc, offsetMinutes);

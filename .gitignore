@@ -17,3 +17,5 @@ scripts/build_result.txt
 scripts/build_result.txt.part
 scripts/build_full*.txt
 *.part
+# the release images: uploaded to a GitHub release, never committed
+release/

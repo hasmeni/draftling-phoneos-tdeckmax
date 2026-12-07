@@ -44,6 +44,14 @@ struct Item {
   int countdownDays = 0;   // > 0: a reminder this many days before the event itself
 };
 
+// A local day as the page writes it.
+struct Date {
+  int year = 0;
+  int month = 0;     // 1..12
+  int day = 0;       // 1..31
+  int weekday = 0;   // 0 = Monday .. 6 = Sunday
+};
+
 struct Banner {
   std::string title;
   std::vector<std::string> body;   // paragraphs
@@ -73,6 +81,10 @@ public:
   // The `days` days from today on, for the time `nowUtc` in a zone `offsetMinutes` east of UTC. Reads every file of
   // /calendar; on a large calendar this takes seconds.
   agenda::View build(uint32_t nowUtc, int offsetMinutes, int days = kDays);
+
+  // The date of a local day count (Item::day, View::today), for the page's headings: the interface has no
+  // calendar of its own (scripts/check_layers.py).
+  static agenda::Date dateOf(int64_t day);
 
 private:
   ConfigStore* store_ = nullptr;

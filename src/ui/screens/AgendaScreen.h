@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-#include "app/Agenda.h"
+#include "app/AppCore.h"
 #include "ui/AppScreen.h"
 #include "ui/Fonts.h"
 
