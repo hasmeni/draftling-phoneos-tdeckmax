@@ -14,6 +14,9 @@ functions in [docs/FEATURES.md](https://github.com/hasmeni/draftling-phoneos-tde
 
 ## Flashing
 
+**Easiest:** the web flasher at [max.mcore.one/draftling.html](https://max.mcore.one/draftling.html), from desktop
+Chrome or Edge. No tools to install.
+
 Connect the T-Deck MAX by USB. If the port does not appear, hold the **BOOT** button while plugging in.
 
 **LilyGO Spark tool (Windows):** choose the port, the file `{name}-merged.bin`, address `0x0`, and flash.

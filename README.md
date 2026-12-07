@@ -10,6 +10,10 @@ the status bar, the soft keys and its e-ink driver.
 
 Free and open source (MIT). Not for sale.
 
+**Install it from your browser:** [max.mcore.one/draftling.html](https://max.mcore.one/draftling.html), the web
+flasher. Plug the T-Deck MAX into a computer with Chrome or Edge, choose Draftling Phone OS, click Install. No
+toolchain needed.
+
 ## Screenshots
 
 Click a picture to see it full size.
@@ -75,6 +79,11 @@ device after two confirmations, and the interface in English, German, French, Cz
 - Optional: a SIM card (network time, Phone OS's phone functions).
 
 ## Build and flash
+
+**The easy way:** the web flasher at [max.mcore.one/draftling.html](https://max.mcore.one/draftling.html)
+installs the latest release image from desktop Chrome or Edge over USB.
+
+**From source:**
 
 ```bash
 git clone https://github.com/hasmeni/draftling-phoneos-tdeckmax.git
