@@ -60,15 +60,7 @@ device after two confirmations, and the interface in English, German, French, Cz
   font. Documents written in the browser appear on the device, and the other way round.
 - **Settings**: Wi-Fi networks (up to 4), time zone, and the rest of Phone OS's settings.
 - The whole page has the device's black-and-white e-ink look.
-## Screenshots
-<img width="864" height="1872" alt="Screenshot_20261206_205252_Chrome" src="https://github.com/user-attachments/assets/8f0ebf2d-8a77-471e-8ff5-5c7b6efbe129" />
-<img width="561" height="510" alt="Capture" src="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021" />
-<img width="2400" height="2386" alt="20261206_204617" src="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7" />
-<img width="2400" height="2194" alt="20261206_204603" src="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c" />
-<img width="3000" height="2734" alt="20261206_204548" src="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7" />
-<img width="2400" height="3200" alt="20261206_204429" src="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15" />
-<img width="2400" height="3200" alt="20261206_204413" src="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477" />
-<img width="2400" height="3200" alt="20261206_204404" src="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c" />
+
 
 ## What you need
 
