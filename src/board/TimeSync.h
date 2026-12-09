@@ -40,7 +40,7 @@ constexpr uint64_t kSatellitePrecedenceMs = 24ull * 3600 * 1000;
 
 class TimeSync {
 public:
-  // Internet (Draftling variant): SNTP while Wi-Fi is joined to a network with internet. It is trusted like the
+  // Internet (MaxWrite variant): SNTP while Wi-Fi is joined to a network with internet. It is trusted like the
   // satellites (exact to well under a second), so it corrects the clock and holds the network off for a day.
   enum class Source : uint8_t { None, Network, Satellite, Internet };
 

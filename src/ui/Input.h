@@ -25,7 +25,7 @@ enum class Key : uint8_t {
   Home,
   Inbox,
   Compose,
-  // Draftling variant: Shift with the two scroll keys moves a text cursor sideways (board/KeyboardDecoder.h).
+  // MaxWrite variant: Shift with the two scroll keys moves a text cursor sideways (board/KeyboardDecoder.h).
   // Screens without a cursor ignore them.
   Left,
   Right,

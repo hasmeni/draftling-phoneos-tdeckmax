@@ -1,6 +1,6 @@
 #pragma once
 
-// The ES8311 audio codec at 0x18 (Draftling variant): the microphone's ADC and the speaker's DAC of the T-Deck
+// The ES8311 audio codec at 0x18 (MaxWrite variant): the microphone's ADC and the speaker's DAC of the T-Deck
 // MAX, on I2S with MCLK from the processor (GPIO 38, 256 x the sample rate). This class only sets the codec's
 // registers over I2C; the samples go over I2S (device/Esp32Audio.h).
 //

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draftling variant: brings Draftling's EPUB reader (MIT, Copyright (c) 2025 clackups) into lib/draftling_epub/.
+"""MaxWrite variant: brings Draftling's EPUB reader (MIT, Copyright (c) 2025 clackups) into lib/maxwrite_epub/.
 
 The files are copied from the Draftling tree next to this project, unchanged except for one line: this
 framework (Arduino-ESP32 2.0, ESP-IDF 4.4) has the ROM's miniz header at esp32s3/rom/miniz.h, not miniz.h.
@@ -15,10 +15,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "() addons to include", "draftling-main")
 EDITOR = os.path.join(SRC, "firmware", "components", "editor")
-DEST = os.path.join(ROOT, "lib", "draftling_epub")
+DEST = os.path.join(ROOT, "lib", "maxwrite_epub")
 
 MINIZ = '''#if __has_include("esp32s3/rom/miniz.h")
-#include "esp32s3/rom/miniz.h"   /* Arduino-ESP32 2.0 / ESP-IDF 4.4 (Draftling Phone OS variant) */
+#include "esp32s3/rom/miniz.h"   /* Arduino-ESP32 2.0 / ESP-IDF 4.4 (MaxWrite Phone OS variant) */
 #else
 #include "miniz.h"
 #endif'''
@@ -36,10 +36,10 @@ def main():
     with io.open(os.path.join(DEST, "epub.cpp"), "w", encoding="utf-8", newline="") as f:
         f.write(text)
     with io.open(os.path.join(DEST, "library.json"), "w", encoding="utf-8") as f:
-        f.write('{\n  "name": "draftling_epub",\n  "version": "1.0.0",\n'
+        f.write('{\n  "name": "maxwrite_epub",\n  "version": "1.0.0",\n'
                 '  "description": "EPUB reading from Draftling (MIT, clackups)",\n'
                 '  "license": "MIT",\n  "frameworks": "arduino",\n  "platforms": "espressif32"\n}\n')
-    print("import_epub: copied epub.h, epub.cpp and LICENSE to lib/draftling_epub")
+    print("import_epub: copied epub.h, epub.cpp and LICENSE to lib/maxwrite_epub")
 
 
 if __name__ == "__main__":

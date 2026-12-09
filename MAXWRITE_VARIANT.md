@@ -1,4 +1,4 @@
-# Draftling for the T-Deck MAX, on Phone OS
+# MaxWrite for the T-Deck MAX, on Phone OS
 
 A variant of [Draftling](https://github.com/clackups/draftling) (the distraction-free Markdown writerdeck)
 for the LilyGO T-Deck MAX, built on [Phone OS](../%28%29%20addons%20to%20include/Phone-OS-main) and using
@@ -19,9 +19,9 @@ Started as a copy of `() addons to include/Phone-OS-main`; the originals and MCo
 | Home tile | `src/ui/screens/HomeScreen.cpp` | "Write" first on page one |
 | Card format | `src/board/SdCard.*`, `src/board/SdVolume.h`, `device/Esp32SdVolume.h`, `WriterScreen` | Format an unreadable card as FAT32/MBR after two confirmations |
 | Switch off | `device/main.cpp` `powerOff()`, `device/Sleep.h` `deepSleepUntilKey`, `BoardPower::switchOffConsumers` | Deep sleep with the battery connected; a key or the side switch starts the device again (Phone OS disconnected the battery, and only USB brought it back). The low-battery guard still disconnects the battery |
-| Wi-Fi file manager | `src/web/WebApi.cpp` (`/api/file-part`, `/api/mkdir`, `/api/rename`), `scripts/gen_web.py`, `src/boot/Runtime.cpp` (`ensureWebPassword`), `device/Esp32WifiRadio.h` (mDNS) | Upload and download in pieces, folders, rename; a web password made on a fresh card and shown on the Wi-Fi screen; `http://draftling.local`; hotspot name `draftling`; Wi-Fi tile shown by default |
+| Wi-Fi file manager | `src/web/WebApi.cpp` (`/api/file-part`, `/api/mkdir`, `/api/rename`), `scripts/gen_web.py`, `src/boot/Runtime.cpp` (`ensureWebPassword`), `device/Esp32WifiRadio.h` (mDNS) | Upload and download in pieces, folders, rename; a web password made on a fresh card and shown on the Wi-Fi screen; `http://maxwrite.local`; hotspot name `maxwrite`; Wi-Fi tile shown by default |
 | Wi-Fi on the charger | `src/app/AppCore.cpp` `poll()` | No auto-off while USB power is connected; the idle time starts when the cable is pulled. On battery about 190 to 230 mA with Wi-Fi on (estimate: about 6 to 7 h), against about 62 mA without |
-| Reader | `src/app/Library.*`, `src/hal/BookReader.h`, `device/Esp32EpubReader.h`, `lib/draftling_epub/` (Draftling's EPUB code, imported by `scripts/import_epub.py`), `src/ui/screens/ReaderScreen.*` | Books tile: EPUB, TXT and MD files in `/books`; chapters laid out in pages with the Markdown styles; contents; the place in each book kept in `/books/reading.pos`. PDF: convert to EPUB on a computer (Calibre) |
+| Reader | `src/app/Library.*`, `src/hal/BookReader.h`, `device/Esp32EpubReader.h`, `lib/maxwrite_epub/` (Draftling's EPUB code, imported by `scripts/import_epub.py`), `src/ui/screens/ReaderScreen.*` | Books tile: EPUB, TXT and MD files in `/books`; chapters laid out in pages with the Markdown styles; contents; the place in each book kept in `/books/reading.pos`. PDF: convert to EPUB on a computer (Calibre) |
 | Agenda | `src/app/Agenda.*`, `src/ui/screens/AgendaScreen.*` | Agenda tile: the next 14 days of the `.ics` files and `.txt` event lists in `/calendar` (made on first use); banners of events on now, day headings, times, countdown reminders. Read on opening and with Refresh |
 | Internet time | `device/main.cpp` `offerInternetTime()`, `src/board/TimeSync.*` (`Source::Internet`) | SNTP (pool.ntp.org) while Wi-Fi is joined to a network, every hour; trusted like the satellites. Without a SIM or GPS fix it is how the device learns the date. Zone: `[time] timezone` in settings.toml (web page, Settings, advanced; for example `America/New_York`), else the network's, else UTC |
 | File previews and PDF | `scripts/gen_web.py` (`PREVIEW_JS`), `scripts/import_pdfjs.py`, `web/pdfjs/`, `device/FlashAssets.h`, `src/web/WebApi.cpp` (`/pdfjs/`), `src/web/Http.cpp` (`cacheSeconds`) | Preview button in the Files tab: pictures in grey on paper colour, text and Markdown in the writer's font, PDFs page by page with PDF.js 3.11.174 from the firmware (gzip, cached 30 days by the browser; scripts in PDFs off), an info card for other files. Files come down in 32 KB pieces (was 12 KB). The last PDF page seen is kept per file in the browser |
@@ -90,7 +90,7 @@ the format (format it on a computer if needed).
 ## Build and flash
 
 ```powershell
-cd Draftling-PhoneOS-TDeckMax
+cd MaxWrite-PhoneOS-TDeckMax
 pio run -e device                 # build (about 3 minutes from clean)
 pio run -e device -t upload       # flash over COM33
 pio device monitor                # the USB console (115200); opening it resets the device
@@ -101,7 +101,7 @@ pio device monitor                # the USB console (115200); opening it resets 
 
 **Restore MCore MAX**: flash `MCore-MAX-USA.bin` or `MCore-MAX-EU.bin` at `0x0` with the LilyGo Spark tool
 (or `esptool write-flash 0x0 MCore-MAX-USA.bin`), as before. The full flash read before the first flash of
-this firmware, if it was made, is `backup/tdeckmax-full-before-draftling.bin` (16 MB, write it at `0x0` to
+this firmware, if it was made, is `backup/tdeckmax-full-before-maxwrite.bin` (16 MB, write it at `0x0` to
 get the device back exactly, MeshCore identity included).
 
 ## What is verified

@@ -341,7 +341,7 @@ key.templates = "Vzory"
 key.choose = "Vybrat"
 key.next = "Další"
 key.delete = "Smazat"
-# Draftling variant: the writer
+# MaxWrite variant: the writer
 home.write = "Psát"
 writer.projects = "Projekty"
 writer.new-project = "+ Nový projekt"
@@ -817,7 +817,7 @@ key.templates = "Vorlagen"
 key.choose = "Wählen"
 key.next   = "Weiter"
 key.delete = "Löschen"
-# Draftling variant: the writer
+# MaxWrite variant: the writer
 home.write = "Notiz"
 writer.projects = "Projekte"
 writer.new-project = "+ Neues Projekt"
@@ -1289,7 +1289,7 @@ key.templates = "Templates"
 key.choose = "Pick"
 key.next = "Next"
 key.delete = "Delete"
-# Draftling variant: the writer
+# MaxWrite variant: the writer
 home.write = "Write"
 writer.projects = "Projects"
 writer.new-project = "+ New project"
@@ -1765,7 +1765,7 @@ key.templates = "Modèles"
 key.choose = "Choisir"
 key.next   = "Suivant"
 key.delete = "Effacer"
-# Draftling variant: the writer
+# MaxWrite variant: the writer
 home.write = "Notes"
 writer.projects = "Projets"
 writer.new-project = "+ Nouveau projet"
@@ -2236,7 +2236,7 @@ key.templates = "Vzory"
 key.choose = "Vybrať"
 key.next = "Ďalej"
 key.delete = "Zmazať"
-# Draftling variant: the writer
+# MaxWrite variant: the writer
 home.write = "Písať"
 writer.projects = "Projekty"
 writer.new-project = "+ Nový projekt"
@@ -2534,7 +2534,7 @@ config.web_password.label = "Heslo webu"
 config.web_password.help = "Heslo webového rozhraní. Alespoň 4 znaky. Bez hesla zůstane webové rozhraní zamčené."
 
 # Webové rozhraní (jen v prohlížeči; na displeji telefonu se nezobrazuje)
-web.title = "Draftling"
+web.title = "MaxWrite"
 web.tab.status = "Stav"
 web.tab.basics = "Základ"
 web.tab.school-time = "Školní doba"
@@ -2814,7 +2814,7 @@ config.web_password.label             = "Web-Passwort"
 config.web_password.help              = "Passwort der Webseite. Mindestens 4 Zeichen. Ohne Passwort bleibt die Webseite gesperrt."
 
 # Webseite (nur im Browser; wird nicht auf dem Gerät angezeigt)
-web.title = "Draftling"
+web.title = "MaxWrite"
 web.tab.status           = "Status"
 web.tab.basics           = "Allgemein"
 web.tab.school-time      = "Schulzeit"
@@ -3096,7 +3096,7 @@ config.web_password.label = "Web password"
 config.web_password.help = "Password for the web interface. At least 4 characters. Without a password the web interface stays locked."
 
 # Web interface (browser-only; not shown on the device display)
-web.title = "Draftling"
+web.title = "MaxWrite"
 web.tab.status = "Status"
 web.tab.basics = "Basics"
 web.tab.school-time = "School time"
@@ -3376,7 +3376,7 @@ config.web_password.label             = "Mot de passe web"
 config.web_password.help              = "Mot de passe de la page web. Au moins 4 caractères. Sans mot de passe, la page web reste verrouillée."
 
 # Interface web (navigateur uniquement ; non affiche sur l'appareil)
-web.title = "Draftling"
+web.title = "MaxWrite"
 web.tab.status           = "État"
 web.tab.basics           = "Général"
 web.tab.school-time      = "Heures de classe"
@@ -3658,7 +3658,7 @@ config.web_password.label = "Heslo webu"
 config.web_password.help = "Heslo webového rozhrania. Aspoň 4 znaky. Bez hesla zostane webové rozhranie zamknuté."
 
 # Web interface (browser-only; not shown on the device display)
-web.title = "Draftling"
+web.title = "MaxWrite"
 web.tab.status = "Stav"
 web.tab.basics = "Základ"
 web.tab.school-time = "Školský čas"

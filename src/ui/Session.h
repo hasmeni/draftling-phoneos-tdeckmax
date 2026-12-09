@@ -17,7 +17,7 @@ struct Session {
   // The recipient is a radio contact and the message goes over the radio.
   bool viaRadio = false;
 
-  // The document the writer's list chose for the editor (Draftling variant): a project folder and a file name
+  // The document the writer's list chose for the editor (MaxWrite variant): a project folder and a file name
   // in it. Not touched by clear(), which belongs to messages.
   std::string writerProject;
   std::string writerDocument;

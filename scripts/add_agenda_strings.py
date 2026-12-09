@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the agenda's words in every device catalog (lang/*.toml), after `key.create`.
+"""One-off (MaxWrite variant): the agenda's words in every device catalog (lang/*.toml), after `key.create`.
 A key that is there is replaced, except the keys in KEEP, which are only added when missing (they may be
 Phone OS's own). Running it again changes nothing."""
 import io

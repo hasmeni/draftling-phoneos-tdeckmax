@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the words of the voice memos in every catalog of lang/. A key that is there is
+"""One-off (MaxWrite variant): the words of the voice memos in every catalog of lang/. A key that is there is
 replaced, a missing one is added after `key.create`. Running it again changes nothing."""
 import io
 import os

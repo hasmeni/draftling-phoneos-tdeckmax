@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the reader's words in every device catalog (lang/*.toml), after `key.create`.
+"""One-off (MaxWrite variant): the reader's words in every device catalog (lang/*.toml), after `key.create`.
 A key that is there is replaced. Running it again changes nothing."""
 import io
 import os

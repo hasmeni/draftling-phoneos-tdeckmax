@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the words of the file manager. Device catalogs (lang/*.toml) get the two lines of
+"""One-off (MaxWrite variant): the words of the file manager. Device catalogs (lang/*.toml) get the two lines of
 the Wi-Fi screen after `key.create`; the page's catalogs (lang/web/*.toml) get the file manager's words after
 `web.files.unused-32` and the page's title. A key that is there is replaced. Running it again changes nothing."""
 import io
@@ -23,7 +23,7 @@ DEVICE = {
 
 WEB = {
     "en": {
-        "web.title": "Draftling",
+        "web.title": "MaxWrite",
         "web.files.rename": "Rename",
         "web.files.new-folder": "New folder",
         "web.files.prompt-rename": "New name (letters, digits, - and _):",
@@ -55,7 +55,7 @@ WEB = {
         "web.write.empty": "This project has no documents yet: + Document makes one.",
     },
     "de": {
-        "web.title": "Draftling",
+        "web.title": "MaxWrite",
         "web.files.rename": "Umbenennen",
         "web.files.new-folder": "Neuer Ordner",
         "web.files.prompt-rename": "Neuer Name (Buchstaben, Ziffern, - und _):",
@@ -87,7 +87,7 @@ WEB = {
         "web.write.empty": "Dieses Projekt hat noch keine Dokumente: + Dokument legt eins an.",
     },
     "fr": {
-        "web.title": "Draftling",
+        "web.title": "MaxWrite",
         "web.files.rename": "Renommer",
         "web.files.new-folder": "Nouveau dossier",
         "web.files.prompt-rename": "Nouveau nom (lettres, chiffres, - et _) :",
@@ -119,7 +119,7 @@ WEB = {
         "web.write.empty": "Ce projet n'a pas encore de document : + Document en crée un.",
     },
     "cs": {
-        "web.title": "Draftling",
+        "web.title": "MaxWrite",
         "web.files.rename": "Přejmenovat",
         "web.files.new-folder": "Nová složka",
         "web.files.prompt-rename": "Nový název (písmena, číslice, - a _):",
@@ -151,7 +151,7 @@ WEB = {
         "web.write.empty": "Projekt zatím nemá dokumenty: + Dokument jeden vytvoří.",
     },
     "sk": {
-        "web.title": "Draftling",
+        "web.title": "MaxWrite",
         "web.files.rename": "Premenovať",
         "web.files.new-folder": "Nový priečinok",
         "web.files.prompt-rename": "Nový názov (písmená, číslice, - a _):",

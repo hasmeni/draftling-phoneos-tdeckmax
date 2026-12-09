@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draftling variant: fetches PDF.js (Mozilla, Apache-2.0) for the file manager's PDF preview and stores it
+"""MaxWrite variant: fetches PDF.js (Mozilla, Apache-2.0) for the file manager's PDF preview and stores it
 gzip-compressed in web/pdfjs/, where platformio.ini embeds it into the firmware (device/FlashAssets.h).
 
     python scripts/import_pdfjs.py           # fetch when missing (a no-op once the files are there)

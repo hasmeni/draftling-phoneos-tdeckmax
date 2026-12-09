@@ -1,4 +1,4 @@
-# Licensing notes (Draftling Phone OS by Ironylabs)
+# Licensing notes (MaxWrite Phone OS by Ironylabs)
 
 Working notes, not legal advice.
 
@@ -53,4 +53,4 @@ cover; the licence covers Timeframe's code and other expression.
 1. Choose the weather provider (above).
 2. Prepare the LGPL relinking material for the Arduino core, or move to plain ESP-IDF.
 3. Keep `THIRD_PARTY.md` and the licence files in every firmware package and on the product page.
-4. Check that "Draftling" and "Phone OS" may be used in the product name; MIT covers code, not names.
+4. Check that "MaxWrite" and "Phone OS" may be used in the product name; MIT covers code, not names.

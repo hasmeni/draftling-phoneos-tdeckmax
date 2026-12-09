@@ -43,10 +43,10 @@ public:
   enum class Kind {
     Phone, Text, Sos, Inbox, Radio,                                          // page one
     Network, Gps, Clock, Settings, Wifi, Motion, Tests, Status, Light, Power,   // Light and Power are on page one
-    Write,                                                                   // Draftling variant: first on page one
-    Memo,                                                                    // Draftling variant: after Write
-    Books,                                                                   // Draftling variant: after Memo
-    Agenda,                                                                  // Draftling variant: after Books
+    Write,                                                                   // MaxWrite variant: first on page one
+    Memo,                                                                    // MaxWrite variant: after Write
+    Books,                                                                   // MaxWrite variant: after Memo
+    Agenda,                                                                  // MaxWrite variant: after Books
   };
 
   // The tiles that exist now, by page, in the order they are drawn.
