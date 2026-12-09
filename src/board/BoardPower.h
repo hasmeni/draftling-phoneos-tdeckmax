@@ -53,7 +53,7 @@ public:
   // the board (VBUS keeps it powered, so the battery switch would do nothing) or when the charger does
   // not answer. A modem that should say goodbye to the network is shut down by the caller first.
   bool powerOff() override;
-  // Draftling variant: every consumer off (light, receiver, radio, motor, amplifier, modem, the motion sensor's
+  // MaxWrite variant: every consumer off (light, receiver, radio, motor, amplifier, modem, the motion sensor's
   // rail), the battery left connected: what the person's switch-off does before the processor's deep sleep, so
   // that the switch on the case and the keyboard can start the device again (device/Sleep.h).
   void switchOffConsumers();

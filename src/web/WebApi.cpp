@@ -232,7 +232,7 @@ bool WebApi::authenticate(const http::Request& req, http::Response& res, uint32_
   char given[kMaxWebPassword + 1];
   const bool parsed = http::basicPassword(req.authorization, given, sizeof(given));
   const bool good = parsed && http::constantTimeEquals(given, expected);
-  // Draftling variant: the device's Wi-Fi screen shows the password in force, also after the page changed it.
+  // MaxWrite variant: the device's Wi-Fi screen shows the password in force, also after the page changed it.
   if (good) app_.setWebPassword(expected);
   memset(expected, 0, sizeof(expected));
   memset(given, 0, sizeof(given));
@@ -268,7 +268,7 @@ void WebApi::handle(const http::Request& req, http::Response& res, uint32_t now)
     return;
   }
 
-  // Draftling variant: the PDF viewer of the preview (PDF.js, compressed in the firmware). Public like the page:
+  // MaxWrite variant: the PDF viewer of the preview (PDF.js, compressed in the firmware). Public like the page:
   // a <script> cannot send the password, and the files hold nobody's data. The browser keeps them for 30 days.
   if (strncmp(req.path, "/pdfjs/", 7) == 0) {
     if (!get) return jsonError(res, 405, "GET only");
@@ -624,7 +624,7 @@ void WebApi::putFile(const http::Request& req, http::Response& res) {
   commit(path, req.body, req.contentLength, res, warnings);
 }
 
-// Draftling variant: a file larger than one request body, in pieces of at most http::kMaxBody. at=0 creates the
+// MaxWrite variant: a file larger than one request body, in pieces of at most http::kMaxBody. at=0 creates the
 // file (through the safe write, so an old file of that name stays whole until the first piece is complete); every
 // further piece is appended and must start exactly where the file ends, so a piece sent twice or lost is refused
 // instead of corrupting the file. last=1 on the final piece writes the log line. The configuration directory is
@@ -668,7 +668,7 @@ void WebApi::putFilePart(const http::Request& req, http::Response& res) {
   ok(res);
 }
 
-// Draftling variant: a new folder; its parent must exist.
+// MaxWrite variant: a new folder; its parent must exist.
 void WebApi::makeDir(const http::Request& req, http::Response& res) {
   char path[safepath::kMaxLength + 1];
   if (!queryPath(req, path, sizeof(path), res)) return;
@@ -680,7 +680,7 @@ void WebApi::makeDir(const http::Request& req, http::Response& res) {
   ok(res);
 }
 
-// Draftling variant: a new name for a file or folder, in the same folder or another. Nothing moves into or out of
+// MaxWrite variant: a new name for a file or folder, in the same folder or another. Nothing moves into or out of
 // the configuration directory, and secrets.toml keeps its name.
 void WebApi::renamePath(const http::Request& req, http::Response& res) {
   char path[safepath::kMaxLength + 1];

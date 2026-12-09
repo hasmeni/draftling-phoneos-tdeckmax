@@ -11,8 +11,8 @@
 //   Enter        Key::Select
 //   Backspace    Key::Back (a text field deletes with it, an empty one goes back)
 //   Space        text
-//   Mic key      Key::Down, with Shift Key::Right (Draftling variant), and with the layer key 0
-//   $ key        Key::Up, with Shift Key::Left (Draftling variant), and with the layer key $
+//   Mic key      Key::Down, with Shift Key::Right (MaxWrite variant), and with the layer key 0
+//   $ key        Key::Up, with Shift Key::Left (MaxWrite variant), and with the layer key $
 //
 // The device has no arrow keys, and W and S cannot scroll as they did in the earlier code: a letter is text
 // here and the screens do not guess. The two keys that have no other use in this product, the $ key and

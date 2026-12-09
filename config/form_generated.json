@@ -837,7 +837,7 @@
               "required": false,
               "secret": false,
               "apply": "restart",
-              "default": "draftling",
+              "default": "maxwrite",
               "min_val": 0,
               "max_val": 32,
               "enums": "",

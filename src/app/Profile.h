@@ -50,7 +50,7 @@ struct Profile {
   // --- what the child may do ---
   bool freeText = false;       // may write free text and choose any recipient
   bool radioAllowed = false;   // the long-range radio may be used (it still starts only on request)
-  bool parentTools = true;     // settings and Wi-Fi are shown on the device (Draftling variant: on by default)
+  bool parentTools = true;     // settings and Wi-Fi are shown on the device (MaxWrite variant: on by default)
   HomeTiles home;
 
   // --- vibration ---

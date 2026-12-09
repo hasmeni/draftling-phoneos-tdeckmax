@@ -30,7 +30,7 @@ public:
   }
   bool mounted() const override { return mounted_ && SD.cardType() != CARD_NONE; }
 
-  // Draftling variant. The same steps as the library's own "format if empty" in sdcard_mount(), done for any card:
+  // MaxWrite variant. The same steps as the library's own "format if empty" in sdcard_mount(), done for any card:
   // the card is registered as a FatFs drive and f_mkfs writes a new MBR with one partition (no FM_SFD) and a FAT32
   // volume in it; a card too small for FAT32 gets FAT. exFAT is not built into this FatFs, so the result is always
   // what mount() reads.

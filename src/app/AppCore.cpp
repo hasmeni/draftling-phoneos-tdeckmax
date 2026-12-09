@@ -102,7 +102,7 @@ PowerDecision AppCore::poll(bool displayOn, uint32_t nextRenderInMs) {
 
   positioning_.poll();
   emergency_.poll();
-  // Draftling variant: on a cable Wi-Fi does not switch itself off (owner, 2026-12-06: the device as a file server
+  // MaxWrite variant: on a cable Wi-Fi does not switch itself off (owner, 2026-12-06: the device as a file server
   // on the charger). Each pass counts as use, so the idle time starts when the cable is pulled. The battery
   // reading is kept for a second (D-31), and it is asked only while Wi-Fi runs.
   if (wifi_ && wifi_->active() && powerCoordination_.externalPower()) wifi_->noteActivity(clock_.uptimeSeconds());

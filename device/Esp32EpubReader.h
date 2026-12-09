@@ -1,6 +1,6 @@
 #pragma once
 
-// The BookReader capability on the device (Draftling variant): Draftling's EPUB code (lib/draftling_epub, MIT,
+// The BookReader capability on the device (MaxWrite variant): Draftling's EPUB code (lib/maxwrite_epub, MIT,
 // copied by scripts/import_epub.py) over the C library's files. The Arduino SD library mounts the card at /sd,
 // so a card path "/books/x.epub" is the file "/sd/books/x.epub". It is used from the main loop only, which is
 // also the only user of the card's SPI bus.

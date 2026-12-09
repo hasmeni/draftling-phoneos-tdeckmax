@@ -24,7 +24,7 @@
 #include <esp_log.h>
 #include <esp_heap_caps.h>
 #if __has_include("esp32s3/rom/miniz.h")
-#include "esp32s3/rom/miniz.h"   /* Arduino-ESP32 2.0 / ESP-IDF 4.4 (Draftling Phone OS variant) */
+#include "esp32s3/rom/miniz.h"   /* Arduino-ESP32 2.0 / ESP-IDF 4.4 (MaxWrite Phone OS variant) */
 #else
 #include "miniz.h"
 #endif

@@ -1,7 +1,7 @@
 #pragma once
 
-// The writer's editor (Draftling variant): one document of the SD card, edited as Markdown in the manner of
-// Draftling. Every line is drawn styled, with its markup hidden — headings large and bold, **bold**,
+// The writer's editor (MaxWrite variant): one document of the SD card, edited as Markdown in the manner of
+// MaxWrite. Every line is drawn styled, with its markup hidden — headings large and bold, **bold**,
 // *italic* (underlined: the panel has no slanted font), ~~struck~~, `code`, bullets, numbered lists, quotes,
 // code blocks and rules — except **the line holding the cursor, which shows its markup** so it can be edited.
 // A .txt or .fountain document is shown as it is typed, with no styling at all.

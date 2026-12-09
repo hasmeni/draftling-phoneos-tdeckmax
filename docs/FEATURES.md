@@ -1,8 +1,8 @@
 # Functions
 
-Everything Draftling Phone OS does, app by app. Back to the [README](../README.md).
+Everything MaxWrite Phone OS does, app by app. Back to the [README](../README.md).
 
-Marks: **(variant)** was added by Draftling Phone OS; **(Phone OS)** comes from [Phone OS](https://github.com/paulwilke/Phone-OS)
+Marks: **(variant)** was added by MaxWrite Phone OS; **(Phone OS)** comes from [Phone OS](https://github.com/paulwilke/Phone-OS)
 unchanged and has not been tested again in this variant.
 
 - [Home screen](#home-screen)
@@ -107,19 +107,19 @@ project, the documents inside it.
 
 - Records voice memos to `/memos` as WAV files and plays them back, with a level bar while recording.
 - **Not working yet:** recording and playback make no sound on the test device. It is not yet known whether the
-  microphone, the speaker or both fail ([DRAFTLING_VARIANT.md](../DRAFTLING_VARIANT.md#open-voice-memos-make-no-sound-2026-12-06)).
+  microphone, the speaker or both fail ([MAXWRITE_VARIANT.md](../MAXWRITE_VARIANT.md#open-voice-memos-make-no-sound-2026-12-06)).
 
 ## Wi-Fi
 
 - Three choices: **Home network**, **Access point**, **Off**. (Phone OS, with variant changes.)
 - **Home network**: up to 4 saved networks, tried in order until one connects. Added from the web page's settings
   or in `/config/secrets.toml`. Networks with a sign-in page (hotels, airports) do not work.
-- **Access point**: the device's own network, named `draftling`, with its password on the screen.
-- The screen shows the network, the hotspot password, the page's address, `http://draftling.local` on a home
+- **Access point**: the device's own network, named `maxwrite`, with its password on the screen.
+- The screen shows the network, the hotspot password, the page's address, `http://maxwrite.local` on a home
   network **(variant)**, and the **web page password (variant)**.
 - **Web page password (variant)**: made by the device on a card that has none (8 characters, no look-alike letters)
   and saved in `/config/secrets.toml`.
-- **mDNS (variant)**: the page answers at `http://draftling.local` on a home network.
+- **mDNS (variant)**: the page answers at `http://maxwrite.local` on a home network.
 - Wi-Fi switches off by itself after the idle time; **it stays on while charging (variant)**.
 - The Wi-Fi tile is always shown **(variant)**.
 
@@ -174,7 +174,7 @@ when they are set up.
 
 ## Web page
 
-Open `http://192.168.4.1` on the hotspot or `http://draftling.local` on a home network, and log in with the web page
+Open `http://192.168.4.1` on the hotspot or `http://maxwrite.local` on a home network, and log in with the web page
 password from the device's Wi-Fi screen. No app, no internet needed. The whole page has the device's black-and-white
 e-ink look **(variant)**.
 

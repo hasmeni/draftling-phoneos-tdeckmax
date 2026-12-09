@@ -1,4 +1,4 @@
-# Draftling variant: backs up the whole flash of the T-Deck MAX on COM33 (once), flashes this firmware and
+# MaxWrite variant: backs up the whole flash of the T-Deck MAX on COM33 (once), flashes this firmware and
 # records the first 20 seconds of the USB console. Everything goes to scripts\flash_log.txt.
 #   powershell -ExecutionPolicy Bypass -File scripts\flash_tdeckmax.ps1 [-NoBackup]
 # No full-chip erase: it stalls on this device (SESSION_LOG_2026-10-04.md). pio's upload writes the bootloader
@@ -8,7 +8,7 @@ $ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 $log = Join-Path $PSScriptRoot "flash_log.txt"
 $backupDir = Join-Path $root "backup"
-$backup = Join-Path $backupDir "tdeckmax-full-before-draftling.bin"
+$backup = Join-Path $backupDir "tdeckmax-full-before-maxwrite.bin"
 Set-Content $log "=== flash start $(Get-Date -Format o) port=$Port ==="
 
 # Nothing else may hold the port (a monitor, PuTTY).

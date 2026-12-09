@@ -31,7 +31,7 @@ public:
   // failure state and the second attempt fails for the same reason as the first.
   virtual void unmount() = 0;
   virtual bool mounted() const = 0;
-  // Draftling variant: erases the whole card and makes it one FAT32 volume behind an MBR partition table, at this
+  // MaxWrite variant: erases the whole card and makes it one FAT32 volume behind an MBR partition table, at this
   // bus clock. The volume must be unmounted; it is not mounted afterwards. False when the card does not answer or
   // the format fails; a volume that cannot format (the test fakes) says false.
   virtual bool format(uint32_t clockHz) {
@@ -52,7 +52,7 @@ public:
   // a failed write may leave part of the data in the file.
   virtual bool writeFile(const std::string& path, const uint8_t* data, size_t len) = 0;
   virtual bool appendFile(const std::string& path, const uint8_t* data, size_t len) = 0;
-  // Draftling variant: overwrites bytes of an existing file at `offset`. False when the volume cannot.
+  // MaxWrite variant: overwrites bytes of an existing file at `offset`. False when the volume cannot.
   virtual bool writeAt(const std::string& path, uint64_t offset, const uint8_t* data, size_t len) {
     (void)path;
     (void)offset;

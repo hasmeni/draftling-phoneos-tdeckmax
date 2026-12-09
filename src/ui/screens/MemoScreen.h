@@ -1,6 +1,6 @@
 #pragma once
 
-// Voice memos (Draftling variant): the memos on the card, newest first, under "+ New memo".
+// Voice memos (MaxWrite variant): the memos on the card, newest first, under "+ New memo".
 //
 //   + New memo   Enter starts recording: the elapsed time and a level meter (it moves when the microphone hears
 //                something). Enter, Back or the soft key Stop ends it and saves it.

@@ -333,7 +333,7 @@ key.templates = "Vzory"
 key.choose = "Vybrat"
 key.next = "Další"
 key.delete = "Smazat"
-# Draftling variant: the writer
+# MaxWrite variant: the writer
 home.write = "Psát"
 writer.projects = "Projekty"
 writer.new-project = "+ Nový projekt"

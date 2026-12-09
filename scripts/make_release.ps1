@@ -1,4 +1,4 @@
-# Draftling variant: the images for a GitHub release.
+# MaxWrite variant: the images for a GitHub release.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\make_release.ps1 -Version 0.1.0
 #
@@ -7,8 +7,8 @@
 # 2. builds `pio run -e release`: the firmware without the motion sensor, so without Bosch's BHI260AP image,
 # 3. refuses to go on if a symbol of that image is in the firmware anyway,
 # 4. writes to release\:
-#      draftling-phoneos-tdeckmax-v<version>.bin          the app alone, flashed at 0x10000 (an update)
-#      draftling-phoneos-tdeckmax-v<version>-merged.bin   bootloader, partition table, boot_app0 and app, at 0x0
+#      maxwrite-phoneos-tdeckmax-v<version>.bin          the app alone, flashed at 0x10000 (an update)
+#      maxwrite-phoneos-tdeckmax-v<version>-merged.bin   bootloader, partition table, boot_app0 and app, at 0x0
 #      SHA256SUMS.txt and RELEASE_NOTES.md (copied from docs\RELEASE_NOTES_TEMPLATE.md with the version filled in)
 param(
   [Parameter(Mandatory = $true)][string]$Version
@@ -19,7 +19,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 if ($Version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+([-.][A-Za-z0-9]+)?$') { throw "Version like 0.1.0 expected, got '$Version'" }
-$name = "draftling-phoneos-tdeckmax-v$Version"
+$name = "maxwrite-phoneos-tdeckmax-v$Version"
 $pio = Join-Path $env:USERPROFILE ".platformio"
 $penvPython = Join-Path $pio "penv\Scripts\python.exe"
 if (-not (Test-Path $penvPython)) { $penvPython = "python" }

@@ -17,10 +17,10 @@ bool somebodyToReach(const Profile& profile) { return profile.contacts.count() >
 std::vector<std::vector<HomeScreen::Kind>> HomeScreen::pages() const {
   const Profile& profile = context().app.profile();
   std::vector<Kind> child, device;
-  child.push_back(Kind::Write);   // Draftling variant: the writer comes first
-  child.push_back(Kind::Memo);    // Draftling variant: voice memos
-  child.push_back(Kind::Books);   // Draftling variant: the reader
-  child.push_back(Kind::Agenda);  // Draftling variant: the calendars
+  child.push_back(Kind::Write);   // MaxWrite variant: the writer comes first
+  child.push_back(Kind::Memo);    // MaxWrite variant: voice memos
+  child.push_back(Kind::Books);   // MaxWrite variant: the reader
+  child.push_back(Kind::Agenda);  // MaxWrite variant: the calendars
   if (somebodyToReach(profile)) {
     child.push_back(Kind::Phone);
     child.push_back(Kind::Text);
@@ -37,13 +37,13 @@ std::vector<std::vector<HomeScreen::Kind>> HomeScreen::pages() const {
   if (shown.gps) device.push_back(Kind::Gps);
   if (shown.clock) device.push_back(Kind::Clock);
   if (shown.settings) device.push_back(Kind::Settings);
-  // Draftling variant: the owner's own device, so the Wi-Fi tile (the way to the file manager) is always there,
+  // MaxWrite variant: the owner's own device, so the Wi-Fi tile (the way to the file manager) is always there,
   // whatever an older settings.toml says about parent tools or the tile.
   if (context().app.wifi() != nullptr) device.push_back(Kind::Wifi);
   if (shown.motion && context().motionSensor) device.push_back(Kind::Motion);
   if (shown.tests) device.push_back(Kind::Tests);
   if (shown.status) device.push_back(Kind::Status);
-  // Draftling variant: the writer's tiles make page one longer; a page holds nine tiles (3 x 3), the rest of page
+  // MaxWrite variant: the writer's tiles make page one longer; a page holds nine tiles (3 x 3), the rest of page
   // one goes first on page two.
   constexpr size_t kPerPage = 9;
   if (child.size() > kPerPage) {

@@ -1,6 +1,6 @@
 #pragma once
 
-// The agenda (Draftling variant): the next days of the calendars on the SD card. Written from scratch for this
+// The agenda (MaxWrite variant): the next days of the calendars on the SD card. Written from scratch for this
 // firmware from the iCalendar standard (RFC 5545) and the feature list the owner asked for. No source, template,
 // layout, text or test of any other dashboard project was read into or copied into this file
 // (LICENSING_NOTES.md). The description tokens below use this firmware's own prefix `agenda-`.
