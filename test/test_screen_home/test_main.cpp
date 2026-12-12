@@ -255,7 +255,7 @@ void test_every_tile_opens_its_screen() {
 void test_the_phone_tile_opens_the_phone_page_without_dialling() {
   DeviceRig rig;
   HomeScreen home(rig.context());
-  home.handle(Input::pressed(Key::Down));   // Draftling variant: the writer's tile comes first
+  home.handle(Input::pressed(Key::Down));   // Inkdeck: the writer's tile comes first
   home.handle(Input::pressed(Key::Select));
   TEST_ASSERT_TRUE(rig.nav.opened(screen::kPhone));
   TEST_ASSERT_FALSE(rig.core.state().callActive);                // nothing is dialled by a tile

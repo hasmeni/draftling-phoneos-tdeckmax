@@ -1,6 +1,6 @@
 #pragma once
 
-// Voice memos (Draftling variant): recordings of the microphone as WAV files in /memos on the SD card, 16 kHz,
+// Voice memos (Inkdeck): recordings of the microphone as WAV files in /memos on the SD card, 16 kHz,
 // 16 bit, mono (32 KB a second, about 1.9 MB a minute). PCM WAV, so any computer plays them and no codec licence
 // is involved.
 //

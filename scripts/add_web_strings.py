@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the words of the file manager. Device catalogs (lang/*.toml) get the two lines of
+"""One-off (Inkdeck): the words of the file manager. Device catalogs (lang/*.toml) get the two lines of
 the Wi-Fi screen after `key.create`; the page's catalogs (lang/web/*.toml) get the file manager's words after
 `web.files.unused-32` and the page's title. A key that is there is replaced. Running it again changes nothing."""
 import io

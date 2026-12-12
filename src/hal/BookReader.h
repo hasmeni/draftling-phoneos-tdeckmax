@@ -1,6 +1,6 @@
 #pragma once
 
-// Capability (Draftling variant): an EPUB book on the card, opened and read one chapter at a time. A chapter
+// Capability (Inkdeck): an EPUB book on the card, opened and read one chapter at a time. A chapter
 // comes as the Markdown the reader draws (headings, emphasis, lists, quotes, rules, code; an image is a line of
 // its own, "![alt](path)"). The device implements it with Draftling's EPUB code (lib/draftling_epub);
 // plain-text books need no capability and are read through the ConfigStore (app/Library.h).

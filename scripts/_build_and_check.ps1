@@ -1,4 +1,4 @@
-# Draftling variant: strings, generated assets, checks and the device build, with every result in
+# Inkdeck: strings, generated assets, checks and the device build, with every result in
 # scripts\build_result.txt (written whole at the end, so a half-written file is never read).
 $ErrorActionPreference = "Continue"
 $env:PYTHONIOENCODING = "utf-8"

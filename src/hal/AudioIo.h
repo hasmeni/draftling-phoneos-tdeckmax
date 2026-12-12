@@ -1,6 +1,6 @@
 #pragma once
 
-// Capability (Draftling variant): the microphone and the speaker, as streams of 16-bit mono samples. The device
+// Capability (Inkdeck): the microphone and the speaker, as streams of 16-bit mono samples. The device
 // implements it with the ES8311 codec over I2S (device/Esp32Audio.h); a background task keeps the samples moving
 // while the main loop is busy (a refresh of the panel takes up to three seconds), so recording and playback only
 // need to be fed or emptied once per pass of the loop. Recording and playback do not run at the same time.

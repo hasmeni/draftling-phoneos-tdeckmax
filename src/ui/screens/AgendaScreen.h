@@ -1,6 +1,6 @@
 #pragma once
 
-// The agenda (Draftling variant): the next 14 days of the calendars in /calendar on the card (app/Agenda.h),
+// The agenda (Inkdeck): the next 14 days of the calendars in /calendar on the card (app/Agenda.h),
 // day by day. Banners of events that are on now come first, framed. Each day has a heading ("Today", "Tomorrow",
 // then the weekday and the date); under it the all-day events, then the timed ones with their hours, then the
 // reminders of events still to come ("Holiday (in 3 d)").

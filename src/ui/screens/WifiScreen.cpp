@@ -50,7 +50,7 @@ std::string WifiScreen::details() {
     line(t().get("wifi.network", {{"ssid", s.wifiSsid.c_str()}}));
     if (s.wifiPhase == WifiPhase::AccessPoint) line(t().get("wifi.password", {{"password", s.wifiPassword.c_str()}}));
     if (!s.wifiAddress.empty()) line(t().get("wifi.page", {{"address", s.wifiAddress.c_str()}}));
-    // Draftling variant: the name address on a home network, and the page's own password.
+    // Inkdeck: the name address on a home network, and the page's own password.
     if (s.wifiPhase == WifiPhase::Connected) line(t().get("wifi.page-name", {{"name", "inkdeck.local"}}));
     if (!app().webPassword().empty()) line(t().get("wifi.web-password", {{"password", app().webPassword().c_str()}}));
     if (s.externalPower) line(t().get("wifi.on-charging"));

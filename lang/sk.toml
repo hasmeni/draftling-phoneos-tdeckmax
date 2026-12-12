@@ -332,7 +332,7 @@ key.templates = "Vzory"
 key.choose = "Vybrať"
 key.next = "Ďalej"
 key.delete = "Zmazať"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Písať"
 writer.projects = "Projekty"
 writer.new-project = "+ Nový projekt"

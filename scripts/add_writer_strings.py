@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off: adds the writer's strings (Draftling variant) to every catalog of lang/, after the line
+"""One-off: adds the writer's strings (Inkdeck) to every catalog of lang/, after the line
 `key.delete`. Running it again changes nothing: a catalog that has `home.write` already is left alone."""
 import io
 import os
@@ -131,7 +131,7 @@ def main():
         newline = "\r\n" if "\r\n" in text else "\n"
         lines = text.split(newline)
         at = next(i for i, l in enumerate(lines) if l.startswith("key.delete"))
-        block = ["# Draftling variant: the writer"] + [f'{k} = "{v}"' for k, v in strings.items()]
+        block = ["# Inkdeck: the writer"] + [f'{k} = "{v}"' for k, v in strings.items()]
         lines[at + 1:at + 1] = block
         with io.open(path, "w", encoding="utf-8", newline="") as f:
             f.write(newline.join(lines))

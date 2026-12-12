@@ -43,7 +43,7 @@ public:
   static constexpr size_t kMaxWebPassword = 100;
   // Maximum bytes per config file, also for each file in a backup.
   static constexpr size_t kMaxConfigFile = 4096;
-  // Maximum response body size. Draftling variant: 32 KB (Phone OS: 12 KB), so that a file comes down in fewer
+  // Maximum response body size. Inkdeck: 32 KB (Phone OS: 12 KB), so that a file comes down in fewer
   // pieces; every piece is a connection of its own, and the previews read whole books and PDFs.
   static constexpr size_t kResponseMax = 32768;
 
@@ -79,7 +79,7 @@ private:
   void getFile(const http::Request& req, http::Response& res);
   void putFile(const http::Request& req, http::Response& res);
   void deleteFile(const http::Request& req, http::Response& res);
-  // Draftling variant: the file manager.
+  // Inkdeck: the file manager.
   void putFilePart(const http::Request& req, http::Response& res);
   void makeDir(const http::Request& req, http::Response& res);
   void renamePath(const http::Request& req, http::Response& res);

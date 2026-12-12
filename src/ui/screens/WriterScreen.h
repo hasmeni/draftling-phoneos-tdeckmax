@@ -1,6 +1,6 @@
 #pragma once
 
-// The writer's start (Draftling variant): the projects on the SD card, then the documents of the project
+// The writer's start (Inkdeck): the projects on the SD card, then the documents of the project
 // chosen. Draftling's layout: one folder per project in the root of the card (app/Documents.h).
 //
 //   Projects   every project folder, then "+ New project". A card without any shows Draftling's

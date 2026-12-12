@@ -51,7 +51,7 @@
 
 #include "Esp32Audio.h"
 #include "Esp32EpubReader.h"
-// Draftling variant: the release build leaves the motion sensor out, and with it Bosch's firmware image
+// Inkdeck: the release build leaves the motion sensor out, and with it Bosch's firmware image
 // (device/NoMotionHub.h, THIRD_PARTY.md).
 #ifdef DRAFTLING_NO_MOTION
 #include "NoMotionHub.h"
@@ -125,10 +125,10 @@ Esp32SpiPort displaySpi;
 board::EpdWire displayWire(displaySpi, gpio, delays);
 board::EinkDisplay display(displayWire, &board::gdeq031t10Profile(), millisSource, eventLog);
 
-// Draftling variant: the ES8311 codec for the voice memos (device/Esp32Audio.h).
+// Inkdeck: the ES8311 codec for the voice memos (device/Esp32Audio.h).
 board::Es8311 codec(i2cBus, delays);
 Esp32Audio audio(codec, expander);
-// Draftling variant: EPUB books (device/Esp32EpubReader.h, Draftling's code in lib/draftling_epub).
+// Inkdeck: EPUB books (device/Esp32EpubReader.h, Draftling's code in lib/draftling_epub).
 Esp32EpubReader epubReader;
 
 Esp32WifiRadio wifiRadio;
@@ -188,7 +188,7 @@ void drainModemLog() {
   while (modem && modem->pollLog(line)) eventLog.log(line);
 }
 
-// Draftling variant: internet time. While Wi-Fi is joined to a network (not the device's own hotspot), SNTP asks
+// Inkdeck: internet time. While Wi-Fi is joined to a network (not the device's own hotspot), SNTP asks
 // pool.ntp.org, and again every hour; each answer is offered to the time sync like a satellite time. Without a SIM
 // and without a GPS fix this is the only way the device learns the date (the agenda needs it). The zone is the
 // one of settings.toml ([time] timezone), else the network's, else UTC.
@@ -253,7 +253,7 @@ void powerOff() {
     delay(50);
   }
   if (!lowVoltageOff) {
-    // Draftling variant: a person switched off. The battery stays connected and the processor sleeps deep, so
+    // Inkdeck: a person switched off. The battery stays connected and the processor sleeps deep, so
     // that a key or the switch on the case starts the device again (device/Sleep.h); the card's log is written
     // first. The guard's switch-off below still disconnects the battery: a nearly empty cell must not feed even
     // a sleeping board.
@@ -278,7 +278,7 @@ void powerOff() {
 }  // namespace
 
 void setup() {
-  // Draftling variant: after the deep sleep of a switch-off the keyboard's line is still an RTC pin; give it back
+  // Inkdeck: after the deep sleep of a switch-off the keyboard's line is still an RTC pin; give it back
   // to the ordinary GPIO matrix before board::powerUp sets it up (device/Sleep.h).
   if (esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT1) rtc_gpio_deinit((gpio_num_t)board::pin::kKeyboardInterrupt);
   // The default transmit buffer (256 bytes) is what a long console answer runs into; a larger one lets most

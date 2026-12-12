@@ -1,6 +1,6 @@
 #pragma once
 
-// The reader's books (Draftling variant): EPUB and plain-text files in /books on the card. A book is read one
+// The reader's books (Inkdeck): EPUB and plain-text files in /books on the card. A book is read one
 // chapter at a time: an EPUB's chapters come from the BookReader capability, a text file is cut into parts of
 // about kTextPart bytes at line ends, so a long novel in one .txt file is still quick to page through.
 //

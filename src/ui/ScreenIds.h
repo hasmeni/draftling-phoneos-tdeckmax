@@ -31,11 +31,11 @@ enum : ScreenId {
   kMotion,
   kSelfTest,
   kPower,
-  kWriter,   // Draftling variant: projects and documents on the card
-  kEditor,   // Draftling variant: the Markdown editor
-  kMemos,    // Draftling variant: voice memos
-  kReader,   // Draftling variant: books
-  kAgenda,   // Draftling variant: the calendars on the card
+  kWriter,   // Inkdeck: projects and documents on the card
+  kEditor,   // Inkdeck: the Markdown editor
+  kMemos,    // Inkdeck: voice memos
+  kReader,   // Inkdeck: books
+  kAgenda,   // Inkdeck: the calendars on the card
   kCount  // not a screen: the number of names
 };
 

@@ -1,6 +1,6 @@
 #pragma once
 
-// The AudioIo capability on the T-Deck MAX (Draftling variant): the ES8311 codec on I2S0 (MCLK 38, BCLK 39,
+// The AudioIo capability on the T-Deck MAX (Inkdeck): the ES8311 codec on I2S0 (MCLK 38, BCLK 39,
 // LRCK 18, codec ASDOUT -> GPIO 40, GPIO 17 -> codec DSDIN; LilyGO's TDeckMaxBoard.h and docs/pinmap.md), the
 // speaker behind the amplifier (expander leg 6) with the speaker switched to the codec (leg 10 low).
 //

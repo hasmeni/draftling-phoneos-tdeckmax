@@ -39,7 +39,7 @@ public:
   // taken out.
   void poll(uint32_t nowMs, EventLog& log);
 
-  // Draftling variant: erases the card, makes it FAT32 with an MBR table and mounts it. Asked for by a person who
+  // Inkdeck: erases the card, makes it FAT32 with an MBR table and mounts it. Asked for by a person who
   // confirmed it twice (ui/screens/WriterScreen.h); never done on its own. True when the card is ready after it.
   bool format(EventLog& log);
 

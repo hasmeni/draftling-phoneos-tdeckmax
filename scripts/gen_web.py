@@ -146,7 +146,7 @@ WEB_KEYS = [
     "web.lang.label",
 ]
 
-# Draftling variant: the file manager's preview. A plain string (not an f-string, so its braces are single),
+# Inkdeck: the file manager's preview. A plain string (not an f-string, so its braces are single),
 # appended inside the page's script after the main code; its functions are hoisted, so fileRow calls them.
 #
 # Every file comes down through the same pieces as a download (/api/file?from=), then:
@@ -158,7 +158,7 @@ WEB_KEYS = [
 #              per file in the browser (localStorage).
 #   other      what the file is, and the Download button
 PREVIEW_JS = r'''
-// ---------- Preview (Draftling variant) ----------
+// ---------- Preview (Inkdeck) ----------
 var PV = { path: '', name: '', url: '', pdf: null, page: 1, zoom: 1, token: 0, rendering: false, pending: false };
 var PV_IMAGE = /\.(jpe?g|png|gif|bmp|webp)$/i;
 var PV_TEXT = /\.(txt|md|markdown|csv|log|toml|ini|json|ics|fountain|xml|html?|css|js|ya?ml|pos)$/i;
@@ -521,7 +521,7 @@ pre{background:#222;color:#eee;padding:1rem;border-radius:6px;overflow:auto;
 .list-entry.compact .field{margin-bottom:.5rem}
 fieldset > .hint{font-size:.78rem;color:#777;margin-bottom:.5rem}
 .list-entry.compact .remove-btn{position:static;margin-left:auto}
-/* Draftling variant: the device's e-ink look. Black on white, no grey and no colour; outlined boxes with
+/* Inkdeck: the device's e-ink look. Black on white, no grey and no colour; outlined boxes with
    rounded corners; a button is raised by a one-pixel shadow like the device's tiles; what is chosen is
    inverted. Helvetica, the family of the device's own bitmap fonts. */
 body{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;background:#fff;color:#000}
@@ -1115,7 +1115,7 @@ function fileRow(dir, e) {{
   return tr;
 }}
 
-// Draftling variant: the device takes at most 8 KB in one request and answers at most 12 KB, so a file goes up
+// Inkdeck: the device takes at most 8 KB in one request and answers at most 12 KB, so a file goes up
 // and comes down in pieces. A name is made into one the card's path rules allow: letters, digits, '.', '_' and
 // '-', at most 40 characters, a whole path at most 64.
 var PIECE = 8000;
@@ -1286,7 +1286,7 @@ function showEditor(path, text) {{
   }};
 }}
 
-// ---------- Write (Draftling variant) ----------
+// ---------- Write (Inkdeck) ----------
 // The projects and documents of the card in the device's layout: one folder per project in the root, the
 // documents (.md, .txt, .fountain) in it. A text that fits one request goes through the device's safe write; a
 // larger one goes in pieces to name.up and is then put in place with rename?replace=1, so the old text stays

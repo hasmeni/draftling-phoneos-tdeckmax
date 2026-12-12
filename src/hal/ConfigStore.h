@@ -54,7 +54,7 @@ public:
   // directory does not exist.
   virtual bool list(const std::string& dir, std::vector<FileEntry>& out) = 0;
 
-  // Draftling variant, for recordings that are too long to be written whole: adds bytes at the end of a file
+  // Inkdeck, for recordings that are too long to be written whole: adds bytes at the end of a file
   // (creating it and one missing directory level), and overwrites bytes inside one (a WAV header). Neither has
   // the safe write's promise: a power loss may leave part of the data. Stores that cannot do it say false.
   virtual bool append(const std::string& path, std::string_view data) {
@@ -70,7 +70,7 @@ public:
   }
   // Bytes free on the card; -1 when unknown.
   virtual int64_t freeBytes() { return -1; }
-  // Draftling variant, for the web file manager: a new folder (its parent must exist), and a new name for a file
+  // Inkdeck, for the web file manager: a new folder (its parent must exist), and a new name for a file
   // or folder (the target must not exist). Stores that cannot do it say false.
   virtual bool makeDirectory(const std::string& path) {
     (void)path;

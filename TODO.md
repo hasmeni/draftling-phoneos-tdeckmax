@@ -1,14 +1,13 @@
 # To do
 
 Open work on this firmware, roughly in order. Details of the finished parts are in
-[DRAFTLING_VARIANT.md](DRAFTLING_VARIANT.md).
+[DEVELOPMENT_NOTES.md](DEVELOPMENT_NOTES.md).
 
 ## Now
 
 - [x] **New name: Inkdeck**, with a logo on the start, switch-off and lock screens (2026-12-12).
-- [ ] **Rename the GitHub repository** to `inkdeck` (Settings, Repository name), then
-      `git remote set-url origin https://github.com/hasmeni/inkdeck.git` and update the repository links in the
-      README, the release notes and the web flasher's `inkdeck.html`. GitHub redirects the old address.
+- [x] **GitHub repository** at `https://github.com/hasmeni/inkdeck`; links in the README, the release notes and
+      the web flasher's `inkdeck.html` point there. GitHub redirects the old addresses.
 - [ ] The project folder on the PC is still named `Draftling-PhoneOS-TDeckMax`; rename it when nothing is open in it
       (the web flasher's `make_zip.ps1` looks for it by that name).
 
@@ -68,7 +67,7 @@ Where the product name appears today:
 - Web page title (`web.title` in `lang/web/*.toml`, `FALLBACK` in `scripts/gen_web.py`)
 - Hotspot name `draftling` (`config/schema.toml`), hostname and mDNS `draftling.local` (`device/Esp32WifiRadio.h`)
   and the strings that mention it
-- `README.md`, `docs/FEATURES.md`, `DRAFTLING_VARIANT.md`, `docs/RELEASE_NOTES_TEMPLATE.md`
+- `README.md`, `docs/FEATURES.md`, `DEVELOPMENT_NOTES.md`, `docs/RELEASE_NOTES_TEMPLATE.md`
 - Release file names in `scripts/make_release.ps1`
 - GitHub repository name (GitHub redirects the old address)
 - Web flasher: `draftling.html`, `manifest-draftling.json`, `flash.html`, `index.html`, `wiki.html`, `make_zip.ps1`,

@@ -46,7 +46,7 @@ public:
   bool write(const std::string& path, std::string_view data) override;
   bool remove(const std::string& path) override;
   bool list(const std::string& dir, std::vector<FileEntry>& out) override;
-  // Draftling variant. No reserve check per call (asking the card for its free space takes long on a large card);
+  // Inkdeck. No reserve check per call (asking the card for its free space takes long on a large card);
   // the caller checks it once before a recording.
   bool append(const std::string& path, std::string_view data) override;
   bool writeAt(const std::string& path, uint64_t offset, std::string_view data) override;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Developer helper (Draftling variant): prints the lines of a file that match a pattern, with their numbers.
+"""Developer helper (Inkdeck): prints the lines of a file that match a pattern, with their numbers.
     python scripts/_find.py <file> <regex> [out-file]"""
 import io
 import re

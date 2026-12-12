@@ -1,8 +1,8 @@
 # Inkdeck v{version}
 
 Writing and reading firmware for the **LilyGO T-Deck MAX** by Ironylabs, built on Phone OS and inspired by Draftling.
-What it does: [README](https://github.com/hasmeni/draftling-phoneos-tdeckmax#readme) and the full list of
-functions in [docs/FEATURES.md](https://github.com/hasmeni/draftling-phoneos-tdeckmax/blob/main/docs/FEATURES.md).
+What it does: [README](https://github.com/hasmeni/inkdeck#readme) and the full list of
+functions in [docs/FEATURES.md](https://github.com/hasmeni/inkdeck/blob/main/docs/FEATURES.md).
 
 ## Files
 
@@ -65,7 +65,7 @@ It contains:
 - Phone OS (MIT), Draftling's Markdown parser and EPUB reader (MIT), PDF.js (Apache-2.0), the Adobe Helvetica
   bitmap fonts (their permission notice).
 
-Every work with its licence and notice: [THIRD_PARTY.md](https://github.com/hasmeni/draftling-phoneos-tdeckmax/blob/main/THIRD_PARTY.md).
+Every work with its licence and notice: [THIRD_PARTY.md](https://github.com/hasmeni/inkdeck/blob/main/THIRD_PARTY.md).
 
 Free and open source; not for sale. Inkdeck is its own product, inspired by Draftling; not affiliated with or
 endorsed by LilyGO, Phone OS or Draftling. Provided as is, without

@@ -341,7 +341,7 @@ key.templates = "Vzory"
 key.choose = "Vybrat"
 key.next = "Další"
 key.delete = "Smazat"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Psát"
 writer.projects = "Projekty"
 writer.new-project = "+ Nový projekt"
@@ -817,7 +817,7 @@ key.templates = "Vorlagen"
 key.choose = "Wählen"
 key.next   = "Weiter"
 key.delete = "Löschen"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Notiz"
 writer.projects = "Projekte"
 writer.new-project = "+ Neues Projekt"
@@ -1289,7 +1289,7 @@ key.templates = "Templates"
 key.choose = "Pick"
 key.next = "Next"
 key.delete = "Delete"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Write"
 writer.projects = "Projects"
 writer.new-project = "+ New project"
@@ -1765,7 +1765,7 @@ key.templates = "Modèles"
 key.choose = "Choisir"
 key.next   = "Suivant"
 key.delete = "Effacer"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Notes"
 writer.projects = "Projets"
 writer.new-project = "+ Nouveau projet"
@@ -2236,7 +2236,7 @@ key.templates = "Vzory"
 key.choose = "Vybrať"
 key.next = "Ďalej"
 key.delete = "Zmazať"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Písať"
 writer.projects = "Projekty"
 writer.new-project = "+ Nový projekt"

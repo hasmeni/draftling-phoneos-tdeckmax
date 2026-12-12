@@ -1,4 +1,4 @@
-# Draftling variant: the images for a GitHub release.
+# Inkdeck: the images for a GitHub release.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\make_release.ps1 -Version 0.1.0
 #

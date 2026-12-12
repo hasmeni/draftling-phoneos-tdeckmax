@@ -695,7 +695,7 @@ Reason: The fixed texts suffice; a child who needs more can type, where the pare
 Consequences: No code change. The open point that asked the question (49) is removed. A translator keeps the ready-made messages neutral; this is the rule to tell the reviewers of new languages.
 Verified: nothing to verify (no change)
 
-## D-71: Draftling variant: a Markdown writer on the card, as the first tile
+## D-71: Inkdeck: a Markdown writer on the card, as the first tile
 Date: 2026-12-06   Status: open
 Decided by: agent (asked for by the owner of this variant on 2026-12-06: "a variant of Draftling ... that works on my T-Deck Max using Phone OS UI", "the SD card storage for files to work"; the details below are the agent's and wait for confirmation)
 
@@ -703,5 +703,5 @@ Context: This tree is a copy of Phone OS made into a Draftling-style writerdeck 
 Options: Port Draftling to the board as a new ESP-IDF target (its whole UI on LVGL, a new panel and keyboard driver, no Phone OS look). Add a writer to Phone OS that uses Draftling's Markdown parser and Phone OS's UI, display, keyboard and card (Draftling's editor UI is not ported, the look is Phone OS's).
 Decision: The second. `src/ui/MdParser.*` is Draftling's parser (MIT); `src/app/Documents.*` keeps projects and documents in Draftling's card layout (`/<project>/<doc>.md`) through the `ConfigStore`, so every save is the card's safe write; `WriterScreen` and `EditorScreen` are the pages; Shift with the two scroll keys moves the cursor sideways (`Key::Left`, `Key::Right`); `Input::softKey` tells a soft-key tap from the keyboard; the build is DIO with the 16 MB partitions, because this unit does not boot a QIO image.
 Reason: It reuses what already works on this board and keeps the documents safe against a pulled card or a power loss; the part of Draftling that makes it Draftling for a writer, the styled Markdown with the markup shown on the cursor's line, is small and portable.
-Consequences: Names follow SafePath (no spaces; a Draftling project with a space is not listed); documents over 512 KB are not opened; the editor does not auto-lock. Details and limits: [DRAFTLING_VARIANT.md](../DRAFTLING_VARIANT.md). The home screen's golden pictures and the keyboard test of Shift + $ need updating; no host tests for the writer yet.
-Verified: compiled for the device; check_layers and check_i18n pass; not host-tested (no host compiler on the build machine); on the device: see DRAFTLING_VARIANT.md
+Consequences: Names follow SafePath (no spaces; a Draftling project with a space is not listed); documents over 512 KB are not opened; the editor does not auto-lock. Details and limits: [DEVELOPMENT_NOTES.md](../DEVELOPMENT_NOTES.md). The home screen's golden pictures and the keyboard test of Shift + $ need updating; no host tests for the writer yet.
+Verified: compiled for the device; check_layers and check_i18n pass; not host-tested (no host compiler on the build machine); on the device: see DEVELOPMENT_NOTES.md

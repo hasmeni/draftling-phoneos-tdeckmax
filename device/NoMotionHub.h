@@ -1,6 +1,6 @@
 #pragma once
 
-// Draftling variant: the motion sensor hub of the public release build (`pio run -e release`, DRAFTLING_NO_MOTION).
+// Inkdeck: the motion sensor hub of the public release build (`pio run -e release`, DRAFTLING_NO_MOTION).
 // The real hub (device/Esp32Bhi260Hub.h) loads Bosch's BHI260AP firmware image into the chip, and that image's
 // redistribution terms are not verified (THIRD_PARTY.md), so a binary that is handed out must not contain it.
 // This hub never starts: the device has no motion sensor and no Motion tile, and nothing of Bosch's image is

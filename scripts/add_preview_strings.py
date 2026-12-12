@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the words of the file manager's preview in the page's catalogs (lang/web/*.toml),
+"""One-off (Inkdeck): the words of the file manager's preview in the page's catalogs (lang/web/*.toml),
 after `web.files.unused-32`. A key that is there is replaced. Running it again changes nothing."""
 import os
 

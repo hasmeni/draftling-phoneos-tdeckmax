@@ -50,7 +50,7 @@ inline SleepReport lightSleep(uint32_t milliseconds) {
   return report;
 }
 
-// Draftling variant: the person's switch-off. The battery stays connected (MCore MAX's way on this board): Phone
+// Inkdeck: the person's switch-off. The battery stays connected (MCore MAX's way on this board): Phone
 // OS's switch-off disconnects it in the charger, and on the owner's unit only a USB cable connected it again
 // (2026-12-06). The processor sleeps deep until a key of the keyboard is pressed (its interrupt line, GPIO 15,
 // an RTC pin, goes low) or the switch on the case resets the board through the charger; either starts the

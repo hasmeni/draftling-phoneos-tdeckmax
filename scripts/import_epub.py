@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draftling variant: brings Draftling's EPUB reader (MIT, Copyright (c) 2025 clackups) into lib/draftling_epub/.
+"""Inkdeck: brings Draftling's EPUB reader (MIT, Copyright (c) 2025 clackups) into lib/draftling_epub/.
 
 The files are copied from the Draftling tree next to this project, unchanged except for one line: this
 framework (Arduino-ESP32 2.0, ESP-IDF 4.4) has the ROM's miniz header at esp32s3/rom/miniz.h, not miniz.h.

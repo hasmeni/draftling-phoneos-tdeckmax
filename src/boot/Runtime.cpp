@@ -95,7 +95,7 @@ Runtime::Runtime(const Capabilities& capabilities, i18n::Translator& translator,
   core_.setWifi(capabilities.wifi, capabilities.random);
   // Before start(): the history is read back from its file there.
   if (capabilities.messageLog) core_.attachMessageLog(capabilities.messageLog);
-  // The writer's documents are files of the same card, behind the same safe store (Draftling variant).
+  // The writer's documents are files of the same card, behind the same safe store (Inkdeck).
   core_.attachDocuments(&capabilities.store);
   if (capabilities.formatCard) core_.setCardFormatter(capabilities.formatCard);
   core_.attachAudio(capabilities.audio, &capabilities.store);
@@ -196,7 +196,7 @@ PowerDecision Runtime::step(uint32_t nowMs) {
   // The panel keeps its picture without current, so "the display is on" means somebody may be looking:
   // not while the device is locked, which is how it goes into the pocket.
   PowerDecision decision = core_.poll(!stack_.locked(), untilFrame);
-  // Draftling variant: a memo being recorded or played moves its sound every pass; light sleep stops I2S.
+  // Inkdeck: a memo being recorded or played moves its sound every pass; light sleep stops I2S.
   core_.memos().poll();
   if (core_.memos().state() != Memos::State::Idle) decision.cpuMaySleep = false;
   web_.poll(nowMs / 1000);

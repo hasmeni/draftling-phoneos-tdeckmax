@@ -88,9 +88,9 @@ struct Capabilities {
   MotionSensor* motion = nullptr;  // its presence puts the motion tile on the home screen
   const char* hardware = "";       // the board, for the status page; empty: no line
   MessageLog* messageLog = nullptr;  // the history's file; without it the history lives in memory only
-  std::function<bool()> formatCard = nullptr;  // Draftling variant: erases and formats the card; empty: no format
-  AudioIo* audio = nullptr;                     // Draftling variant: microphone and speaker for the memos
-  BookReader* books = nullptr;                  // Draftling variant: EPUB books; without it only text books
+  std::function<bool()> formatCard = nullptr;  // Inkdeck: erases and formats the card; empty: no format
+  AudioIo* audio = nullptr;                     // Inkdeck: microphone and speaker for the memos
+  BookReader* books = nullptr;                  // Inkdeck: EPUB books; without it only text books
 };
 
 class Runtime {
@@ -145,7 +145,7 @@ private:
   config::ConfigLoader::Result loaded_;
   void loadUserWebCatalogs();
   void persistSettings();
-  // Draftling variant: a card without a web password gets one, so that the page can be opened from a phone
+  // Inkdeck: a card without a web password gets one, so that the page can be opened from a phone
   // the first time; the device's Wi-Fi screen shows it.
   void ensureWebPassword();
   AppCore core_;
@@ -172,11 +172,11 @@ private:
   SensorMotionSource motionSource_;
   ui::MotionScreen motion_;
   ui::SelfTestScreen selfTest_;
-  ui::WriterScreen writer_;   // Draftling variant
-  ui::EditorScreen editor_;   // Draftling variant
-  ui::MemoScreen memosPage_;  // Draftling variant
-  ui::ReaderScreen reader_;   // Draftling variant
-  ui::AgendaScreen agendaPage_;  // Draftling variant
+  ui::WriterScreen writer_;   // Inkdeck
+  ui::EditorScreen editor_;   // Inkdeck
+  ui::MemoScreen memosPage_;  // Inkdeck
+  ui::ReaderScreen reader_;   // Inkdeck
+  ui::AgendaScreen agendaPage_;  // Inkdeck
   WebService web_;
 
   uint32_t lastFrameMs_ = 0;

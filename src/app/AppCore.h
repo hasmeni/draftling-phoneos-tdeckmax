@@ -139,7 +139,7 @@ public:
   // The writer's documents live on the card behind this store (app/Documents.h).
   void attachDocuments(ConfigStore* store) { documents_.attach(store); }
 
-  // --- writer (Draftling variant) ---
+  // --- writer (Inkdeck) ---
   Documents& documents() { return documents_; }
   // Erasing and formatting the card is the host's (only the device can); without it the page offers no format.
   // The call blocks until the card is formatted and mounted again, up to a minute or two on a large card.
@@ -155,7 +155,7 @@ public:
   // The agenda's calendars in /calendar on the card (app/Agenda.h).
   void attachAgenda(ConfigStore* store) { agenda_.attach(store); }
   Agenda& agenda() { return agenda_; }
-  // The web page's password, for the device's own Wi-Fi screen (Draftling variant): the one in secrets.toml, or the
+  // The web page's password, for the device's own Wi-Fi screen (Inkdeck): the one in secrets.toml, or the
   // one the device made on a card that had none. Empty without a card. Never sent anywhere.
   void setWebPassword(std::string password) { webPassword_ = std::move(password); }
   const std::string& webPassword() const { return webPassword_; }

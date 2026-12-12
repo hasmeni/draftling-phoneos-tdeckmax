@@ -337,7 +337,7 @@ key.templates = "Vorlagen"
 key.choose = "Wählen"
 key.next   = "Weiter"
 key.delete = "Löschen"
-# Draftling variant: the writer
+# Inkdeck: the writer
 home.write = "Notiz"
 writer.projects = "Projekte"
 writer.new-project = "+ Neues Projekt"

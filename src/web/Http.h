@@ -34,7 +34,7 @@ struct Response {
   size_t length = 0;
   const char* extraHeader = nullptr;  // e.g. "WWW-Authenticate: Basic realm=\"phone-os\""
   // 0: "no-store" (everything with the family's data). Otherwise the browser may keep the answer this long: only
-  // for the public, unchanging files of the firmware (the PDF viewer, Draftling variant).
+  // for the public, unchanging files of the firmware (the PDF viewer, Inkdeck).
   uint32_t cacheSeconds = 0;
 };
 

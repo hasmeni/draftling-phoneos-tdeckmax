@@ -1,6 +1,6 @@
 #pragma once
 
-// The reader (Draftling variant): the books in /books on the card (EPUB, TXT, MD), and one book a page at a time.
+// The reader (Inkdeck): the books in /books on the card (EPUB, TXT, MD), and one book a page at a time.
 //
 //   Library   the books by name; Enter (or a tap) opens one where it was left.
 //   Page      the chapter laid out in pages: Markdown styled as in the editor (headings large, bold, italic

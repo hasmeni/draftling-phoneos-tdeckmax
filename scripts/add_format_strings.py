@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off (Draftling variant): the words of the card format in every catalog of lang/. A key that is there is
+"""One-off (Inkdeck): the words of the card format in every catalog of lang/. A key that is there is
 replaced (writer.no-card got new words), a key that is missing is added after `key.create`. Running it again
 changes nothing."""
 import io

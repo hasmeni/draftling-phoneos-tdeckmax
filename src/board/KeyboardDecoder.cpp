@@ -91,7 +91,7 @@ bool KeyboardDecoder::decode(const KeyEvent& e, ui::Input& out) {
   switch (e.code) {
     case kBackspace: spendShift(); return key(ui::Key::Back);
     case kEnter: spendShift(); return key(ui::Key::Select);
-    // Draftling variant: with Shift the two scroll keys move a text cursor left and right.
+    // Inkdeck: with Shift the two scroll keys move a text cursor left and right.
     case kDollar: {
       const bool sideways = shiftArmed_;
       spendShift();
