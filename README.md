@@ -1,4 +1,4 @@
-# Inkdeck by Ironylabs
+# Inkdeck FileShare
 
 **Inkdeck** is a distraction-free writing and reading firmware for the **LilyGO T-Deck MAX** (ESP32-S3, 3.1" e-ink screen,
 keyboard, microSD card). Write Markdown documents, read EPUB books, keep an agenda, and manage your files from
