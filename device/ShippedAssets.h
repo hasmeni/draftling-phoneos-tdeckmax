@@ -3779,6 +3779,6 @@ web.auth.locked = "Príliš veľa pokusov, počkaj minútu."
 web.lang.label = "Jazyk"
 )phone_os_toml");
 
-constexpr std::string_view kVersion("4.2.11");
+constexpr std::string_view kVersion("0.1.1");
 
 }  // namespace shipped

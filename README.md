@@ -51,7 +51,7 @@ Click a picture to see it full size.
 | **Agenda** | The next 14 days from calendar files in `/calendar`: `.ics` exports from Google, iCloud or Outlook, or simple text lists you can write on the device. Recurring events, countdown reminders, birthdays with age, banners for what is on now |
 | **Wi-Fi** | A hotspot (`inkdeck`) or your home network, with the file manager at `http://inkdeck.local`. Stays on while charging |
 | **Clock** | Time from the mobile network, a GPS fix, or the internet while on Wi-Fi |
-| **Memo** | Voice memos to the SD card. **Not working yet**: recording and playback make no sound (see below) |
+| **Memo** | Voice memos: record with the microphone to WAV files in `/memos` and play them on the speaker |
 
 Also: switching off to deep sleep (a key or the side button wakes it), formatting an unreadable SD card on the
 device after two confirmations, and the interface in English, German, French, Czech and Slovak.
@@ -157,9 +157,8 @@ Names may use letters, digits, `.`, `_` and `-` (no spaces), at most 64 characte
 
 ## Status
 
-Every feature above has been tested on a T-Deck MAX, except the voice memos.
-
-- **Voice memos:** nothing is heard. It is not yet known whether the microphone, the speaker or both fail.
+Every feature above has been tested on a T-Deck MAX. Version 0.1.1 fixed the voice memos (see
+[CHANGELOG.md](CHANGELOG.md)).
 - **Host tests** (`pio test -e native`) were not run for the variant's changes, and the home screen's
   reference pictures are out of date because of the new tiles.
 - A keyboard key waking the device from switch-off is not confirmed; the side button works.

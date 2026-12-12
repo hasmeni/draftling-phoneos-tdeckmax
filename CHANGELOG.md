@@ -2,6 +2,23 @@
 
 Each release names what changed for the people who use the device, what was removed and what is not verified. "Host-tested" means a test under `pio test -e native` or a Python or Node test; "compiled" means only built; "verified on the device" means seen on the real hardware, as the "Verified" line of the decision in [docs/decisions.md](docs/decisions.md) records it with a date. An entry says what was known at its release; what was seen on the device later is in those lines. The notes of a release are in `docs/release-<major>.<minor>.md`.
 
+## 0.1.1 - Inkdeck
+
+Inkdeck numbers its own releases from here on; the entries below 0.1.0 are Phone OS's, the base it is built on.
+
+- **Voice memos work.** The two I2S data pins were swapped in `device/Esp32Audio.h`: LilyGO's `TDeckMaxBoard.h`
+  names them the other way round from the schematic. The processor now sends to the codec on GPIO 40 and listens
+  on GPIO 17. Recording and playback verified on the device on 2026-12-12.
+- The version on the start picture, the Status page and the web page is Inkdeck's (0.1.1), no longer Phone OS's
+  4.2.11.
+
+## 0.1.0 - Inkdeck
+
+The first release under the name Inkdeck (formerly a Draftling variant on Phone OS): the writer, the reader, the
+agenda, voice memos (silent in this release), the Wi-Fi file manager with previews and PDF, internet time, the
+Inkdeck logo on the start, switch-off and lock screens. Release images are built without the motion sensor
+(`pio run -e release`). Verified on the device except the voice memos. Details: [DEVELOPMENT_NOTES.md](DEVELOPMENT_NOTES.md).
+
 ## 4.2.11
 
 What was added to `main` after the 4.2.10 of 2026-10-24 was flashed: the first release with the parents' per-tab help, the setting that refuses remote position queries, the security page and the hardened parsers. Host-tested and compiled; none of it is verified on the device yet.

@@ -1,7 +1,8 @@
 #pragma once
 
 // The AudioIo capability on the T-Deck MAX (Inkdeck): the ES8311 codec on I2S0 (MCLK 38, BCLK 39,
-// LRCK 18, codec ASDOUT -> GPIO 40, GPIO 17 -> codec DSDIN; LilyGO's TDeckMaxBoard.h and docs/pinmap.md), the
+// LRCK 18, codec ASDOUT -> GPIO 17, GPIO 40 -> codec DSDIN, by the schematic's net names; LilyGO's
+// TDeckMaxBoard.h names the two macros the other way round, which silenced the memos until 2026-12-12), the
 // speaker behind the amplifier (expander leg 6) with the speaker switched to the codec (leg 10 low).
 //
 // A task on core 0 moves the samples between I2S and two rings in PSRAM, so the main loop can block for a panel
@@ -137,8 +138,10 @@ private:
     pins.mck_io_num = 38;
     pins.bck_io_num = 39;
     pins.ws_io_num = 18;
-    pins.data_out_num = 17;
-    pins.data_in_num = 40;
+    // The schematic's net names, not LilyGO's macros, which name these two the other way round
+    // (VOICE_MEMO_ANALYSIS_2026-12-12_1215.md). LilyGO's own examples send on 40 and listen on 17 too.
+    pins.data_out_num = 40;   // to the codec's DSDIN: the speaker
+    pins.data_in_num = 17;    // from the codec's ASDOUT: the microphone
     if (i2s_set_pin(I2S_NUM_0, &pins) != ESP_OK) return false;
     i2s_stop(I2S_NUM_0);
     xTaskCreatePinnedToCore(&Esp32Audio::taskEntry, "audio", 4096, this, 5, nullptr, 0);

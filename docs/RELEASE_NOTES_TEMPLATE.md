@@ -48,7 +48,8 @@ Flashing keeps the SD card's files: documents, books, calendars and settings liv
 - **No motion sensor.** Release images leave out the motion sensor support, because it needs a firmware image from
   Bosch for the sensor chip whose redistribution terms are not verified. The Motion tile is missing; nothing else
   changes. Building from source with `pio run -e device` includes it for your own device.
-- **Voice memos do not work yet** (no sound). Everything else in the README has been tested on a T-Deck MAX.
+- **New in 0.1.1: voice memos work.** Recording and playback were silent in 0.1.0 because two audio pins were
+  swapped. Everything in the README has been tested on a T-Deck MAX.
 - The image uses **DIO** flash mode, 16 MB.
 
 ## Source and licences

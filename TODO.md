@@ -13,9 +13,8 @@ Open work on this firmware, roughly in order. Details of the finished parts are 
 
 ## Fixes
 
-- [ ] **Voice memos make no sound.** Unknown whether the microphone, the speaker or both fail. Plan: a console
-      diagnostic that reads back the ES8311 registers and tries the analog input, the second input and the PDM
-      setting (register 0x14), and a test tone for the speaker (amplifier leg 6, audio select leg 10).
+- [x] **Voice memos** work (0.1.1, verified 2026-12-12): the two I2S data pins were swapped in
+      `device/Esp32Audio.h`; LilyGO's macros are named the wrong way round.
 - [ ] **Confirm a keyboard key wakes the device** from switch-off (the side button works).
 - [ ] **SD card inserted while running** is not noticed: the card is only looked for at start-up.
 - [ ] **Wi-Fi screen without a web password** should say why ("no card") instead of leaving the line out.
@@ -39,8 +38,13 @@ Open work on this firmware, roughly in order. Details of the finished parts are 
 
 ## Reading
 
-- [ ] Send a PDF to the device as a book: text extracted in the browser's preview (option 1), and later page
-      pictures for scans and diagrams (option 2).
+- [ ] **PDF to EPUB in the web page**: a Convert button in the PDF preview. PDF.js (already in the firmware) reads the
+      text with positions and sizes; the browser rebuilds paragraphs (joins lines and hyphenated words), headings
+      (larger or bold text), chapters (the PDF's outline, else headings, else every 10 pages), drops repeated
+      headers, footers and page numbers, packs an EPUB with a contents list, title and author, and saves it to
+      `/books` (and offers a download). About 20 KB of page code, no firmware change. Limits: scanned PDFs have no
+      text; two-column layouts, tables and footnotes come out rough; pictures left out at first.
+- [ ] Later: page pictures of a PDF for scans and diagrams (a page-picture book and a viewer on the device).
 - [ ] Bookmarks and highlights, saved as Markdown.
 
 ## Device
@@ -54,9 +58,24 @@ Open work on this firmware, roughly in order. Details of the finished parts are 
 - [ ] WebDAV, to open the card as a network drive.
 - [ ] Send a note as SMS through the modem.
 
+## More ideas (2026-12-12, not chosen yet)
+
+Top picks: QR code on the Wi-Fi screen, task lists linked to the agenda, outline jump, reader font size, PIN lock.
+
+- [ ] Writing: outline jump (list a document's headings), typewriter mode, task lists (`- [ ]` checkboxes, a Tasks
+      tile, dated tasks in the Agenda), wiki links `[[note]]` and `#tags`, quick note from the lock screen, document
+      stats, export as HTML / one Markdown file / EPUB from the web page, spell check from a word list on the card.
+- [ ] Reading: reader font size and line spacing, read later (save a web article to `/books` from the web page),
+      dictionary lookup, reading stats.
+- [ ] Device and privacy: QR code on the Wi-Fi screen, PIN lock, an encrypted private folder, a sleep timer setting,
+      an inverted (night) screen, a keyboard help page.
+- [ ] Web page: drag-and-drop upload, a live copy of the device's screen, search across all documents.
+- [ ] Sharing and backup: back up documents to a WebDAV folder (Nextcloud, NAS) on Wi-Fi, send a document by email.
+
 ## Releases
 
-- [ ] GitHub release v0.1.0 (pre-release) with the images from `release/`.
+- [ ] GitHub release v0.1.1 with the images from `release/` (`scripts\make_release.ps1 -Version 0.1.1`).
+- [ ] Web flasher: `make_zip.ps1` (default 0.1.1) and redeploy.
 - [ ] One version setting for the release script, the web flasher's manifest and its pages.
 
 ## Rename checklist

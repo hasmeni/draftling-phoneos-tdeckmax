@@ -108,8 +108,9 @@ project, the documents inside it.
 ## Memo (variant)
 
 - Records voice memos to `/memos` as WAV files and plays them back, with a level bar while recording.
-- **Not working yet:** recording and playback make no sound on the test device. It is not yet known whether the
-  microphone, the speaker or both fail ([DEVELOPMENT_NOTES.md](../DEVELOPMENT_NOTES.md#open-voice-memos-make-no-sound-2026-12-06)).
+- 16 kHz, mono, 16-bit WAV, written to the card while recording.
+- A WAV of that format copied to `/memos` plays too.
+- Working since 0.1.1 (the codec's data pins were swapped before; [CHANGELOG.md](../CHANGELOG.md)).
 
 ## Wi-Fi
 

@@ -119,22 +119,22 @@ Using Phone OS's three words: *compiled*, *host-tested*, *verified on the device
   and keyboard tests do not cover the writer yet.
 - On the device: see the session notes in this folder for what was seen after flashing.
 
-## Open: voice memos make no sound (2026-12-06)
+## Fixed in 0.1.1: voice memos made no sound (2026-12-06 to 2026-12-12)
 
-Seen on the device: a memo was recorded and played back, and nothing was heard. Not yet known whether the
-microphone, the speaker, or both fail. LilyGO lists both as onboard; the ES8311 codec's I2S lines are in
-`TDeckMaxBoard.h`, but no document shows which codec input the microphone uses, or whether it goes only to the
-4G modem.
+Seen on the device in 0.1.0: a memo was recorded and played back, and nothing was heard, either way.
 
-To find out (no new firmware needed):
-1. Play the newest `/memos/*.wav` on a computer: voice = microphone works; silence = it does not. File size: about
-   32 KB per second means samples were captured; 44 bytes means none were.
-2. Copy a 16 kHz mono 16-bit WAV to `/memos/test.wav` and play it on the device: tests the speaker alone.
-3. Whether the level bar moved while recording.
+**Cause:** the two I2S data pins were swapped in `device/Esp32Audio.h`. LilyGO's `TDeckMaxBoard.h` defines
+`BOARD_ES8311_ASDOUT 40` and `BOARD_ES8311_DSDIN 17`, which is the reverse of the schematic's nets (`I2S_DSDIN` on
+GPIO 40, `I2S_ASDOUT` on GPIO 17) and of the codec's datasheet (ASDOUT is the codec's output, DSDIN its input).
+LilyGO's own examples call `setPins(mclk, sck, ws, data_out = 40, data_in = 17)`. Inkdeck had sent on 17 and listened
+on 40. The full analysis is `VOICE_MEMO_ANALYSIS_2026-12-12_1215.md`, one level up.
 
-Planned fix: a console diagnostic that reads back the codec's registers and tries the analog input, the second
-input and the digital (PDM) setting in turn (`src/board/Es8311.cpp`, register 0x14), and a test tone for the
-speaker (amplifier leg 6, audio select leg 10, codec DAC).
+**Why it looked as if it worked:** the codec answered over I2C, and the processor makes the audio clock itself, so
+memos had the right length (about 32 KB a second) while they held only silence. File size is no proof that the
+microphone works.
+
+**Fix:** send on GPIO 40 (to the codec's DSDIN, the speaker) and listen on GPIO 17 (from its ASDOUT, the
+microphone). Recording and playback verified on the device on 2026-12-12.
 
 ## Known limits and ideas
 
