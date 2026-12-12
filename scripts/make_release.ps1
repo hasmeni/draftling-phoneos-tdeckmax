@@ -19,7 +19,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 if ($Version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+([-.][A-Za-z0-9]+)?$') { throw "Version like 0.1.0 expected, got '$Version'" }
-$name = "draftling-phoneos-tdeckmax-v$Version"
+$name = "inkdeck-tdeckmax-v$Version"
 $pio = Join-Path $env:USERPROFILE ".platformio"
 $penvPython = Join-Path $pio "penv\Scripts\python.exe"
 if (-not (Test-Path $penvPython)) { $penvPython = "python" }

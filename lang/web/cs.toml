@@ -159,7 +159,7 @@ config.web_password.label = "Heslo webu"
 config.web_password.help = "Heslo webového rozhraní. Alespoň 4 znaky. Bez hesla zůstane webové rozhraní zamčené."
 
 # Webové rozhraní (jen v prohlížeči; na displeji telefonu se nezobrazuje)
-web.title = "Draftling"
+web.title = "Inkdeck"
 web.tab.status = "Stav"
 web.tab.basics = "Základ"
 web.tab.school-time = "Školní doba"

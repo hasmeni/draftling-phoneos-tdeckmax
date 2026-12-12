@@ -1,4 +1,8 @@
-# Draftling for the T-Deck MAX, on Phone OS
+# Inkdeck: development notes
+
+**The product is called Inkdeck** (renamed 2026-12-12 at the Draftling author's request: Inkdeck is a different
+product, which uses Draftling's code with his agreement). These notes keep the file name and the word "variant" from
+the time the project started as a Draftling variant; "Draftling" below means the original project and its code.
 
 A variant of [Draftling](https://github.com/clackups/draftling) (the distraction-free Markdown writerdeck)
 for the LilyGO T-Deck MAX, built on [Phone OS](../%28%29%20addons%20to%20include/Phone-OS-main) and using

@@ -1,18 +1,19 @@
-# Draftling Phone OS by Ironylabs
+# Inkdeck by Ironylabs
 
-A distraction-free writing and reading firmware for the **LilyGO T-Deck MAX** (ESP32-S3, 3.1" e-ink screen,
+**Inkdeck** is a distraction-free writing and reading firmware for the **LilyGO T-Deck MAX** (ESP32-S3, 3.1" e-ink screen,
 keyboard, microSD card). Write Markdown documents, read EPUB books, keep an agenda, and manage your files from
 any phone or computer over Wi-Fi, on a device with no social media and no notifications.
 
-It brings the ideas of [Draftling](https://github.com/clackups/draftling), the Markdown writerdeck, to the
-T-Deck MAX, built on [Phone OS](https://github.com/paulwilke/Phone-OS) and using its interface: the tiles,
-the status bar, the soft keys and its e-ink driver.
+Inkdeck is its own product. It was inspired by [Draftling](https://github.com/clackups/draftling), the Markdown
+writerdeck by clackups, and uses Draftling's Markdown parser and EPUB reader (MIT). It is built on
+[Phone OS](https://github.com/paulwilke/Phone-OS) and uses its interface: the tiles, the status bar, the soft keys
+and its e-ink driver. Inkdeck is not Draftling and is not made or endorsed by its author.
 
 Free and open source (MIT). Not for sale.
 
-**Install it from your browser:** [max.mcore.one/draftling.html](https://max.mcore.one/draftling.html), the web
-flasher. Plug the T-Deck MAX into a computer with Chrome or Edge, choose Draftling Phone OS, click Install. No
-toolchain needed.
+**Install it from your browser:** [max.mcore.one/inkdeck.html](https://max.mcore.one/inkdeck.html), the web
+flasher. Plug the T-Deck MAX into a computer with Chrome or Edge, choose Inkdeck, click Install. No toolchain
+needed.
 
 ## Screenshots
 
@@ -20,15 +21,15 @@ Click a picture to see it full size.
 
 <table>
   <tr>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c"><img src="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477"><img src="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15"><img src="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7"><img src="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c"><img src="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c" width="200" alt="Inkdeck on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477"><img src="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477" width="200" alt="Inkdeck on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15"><img src="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15" width="200" alt="Inkdeck on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7"><img src="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7" width="200" alt="Inkdeck on the T-Deck MAX"></a></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c"><img src="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7"><img src="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7" width="200" alt="Draftling Phone OS on the T-Deck MAX"></a></td>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021"><img src="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021" width="200" alt="Draftling Phone OS web page"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c"><img src="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c" width="200" alt="Inkdeck on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7"><img src="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7" width="200" alt="Inkdeck on the T-Deck MAX"></a></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021"><img src="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021" width="200" alt="Inkdeck web page"></a></td>
     <td align="center" valign="top" width="25%"><a href="https://github.com/user-attachments/assets/8f0ebf2d-8a77-471e-8ff5-5c7b6efbe129"><img src="https://github.com/user-attachments/assets/8f0ebf2d-8a77-471e-8ff5-5c7b6efbe129" width="200" alt="The web page on a phone"></a></td>
   </tr>
 </table>
@@ -44,7 +45,7 @@ Click a picture to see it full size.
 | **Write** | Projects and Markdown documents on the SD card, in Draftling's folder layout. The editor styles Markdown as you type (headings, bold, italic, lists, quotes, code) and shows the markup on the cursor's line. Saves 3 seconds after you stop typing, when you leave, and with Save. Saving is safe against a pulled card or power loss |
 | **Books** | Reads EPUB, TXT and Markdown books from `/books`. Chapters laid out in pages, a table of contents, and your place in every book is remembered |
 | **Agenda** | The next 14 days from calendar files in `/calendar`: `.ics` exports from Google, iCloud or Outlook, or simple text lists you can write on the device. Recurring events, countdown reminders, birthdays with age, banners for what is on now |
-| **Wi-Fi** | A hotspot (`draftling`) or your home network, with the file manager at `http://draftling.local`. Stays on while charging |
+| **Wi-Fi** | A hotspot (`inkdeck`) or your home network, with the file manager at `http://inkdeck.local`. Stays on while charging |
 | **Clock** | Time from the mobile network, a GPS fix, or the internet while on Wi-Fi |
 | **Memo** | Voice memos to the SD card. **Not working yet**: recording and playback make no sound (see below) |
 
@@ -60,15 +61,6 @@ device after two confirmations, and the interface in English, German, French, Cz
   font. Documents written in the browser appear on the device, and the other way round.
 - **Settings**: Wi-Fi networks (up to 4), time zone, and the rest of Phone OS's settings.
 - The whole page has the device's black-and-white e-ink look.
-## Screenshots
-<img width="864" height="1872" alt="Screenshot_20261206_205252_Chrome" src="https://github.com/user-attachments/assets/8f0ebf2d-8a77-471e-8ff5-5c7b6efbe129" />
-<img width="561" height="510" alt="Capture" src="https://github.com/user-attachments/assets/9da738dc-fdec-4609-992f-38d7155a5021" />
-<img width="2400" height="2386" alt="20261206_204617" src="https://github.com/user-attachments/assets/75a71282-d962-458f-95ee-59e1adf048a7" />
-<img width="2400" height="2194" alt="20261206_204603" src="https://github.com/user-attachments/assets/a0898ddf-da5c-4a34-95bd-c874f7112b9c" />
-<img width="3000" height="2734" alt="20261206_204548" src="https://github.com/user-attachments/assets/a7f829e8-35f8-4fe7-a0fc-a45e69d5d1a7" />
-<img width="2400" height="3200" alt="20261206_204429" src="https://github.com/user-attachments/assets/fe3d9eda-8be2-4b43-b641-6e85f3132f15" />
-<img width="2400" height="3200" alt="20261206_204413" src="https://github.com/user-attachments/assets/547e725e-54b1-4941-b930-fea4c1d9f477" />
-<img width="2400" height="3200" alt="20261206_204404" src="https://github.com/user-attachments/assets/71cb328c-9bde-41eb-a14a-9cd4f784581c" />
 
 ## What you need
 
@@ -80,7 +72,7 @@ device after two confirmations, and the interface in English, German, French, Cz
 
 ## Build and flash
 
-**The easy way:** the web flasher at [max.mcore.one/draftling.html](https://max.mcore.one/draftling.html)
+**The easy way:** the web flasher at [max.mcore.one/inkdeck.html](https://max.mcore.one/inkdeck.html)
 installs the latest release image from desktop Chrome or Edge over USB.
 
 **From source:**
@@ -112,12 +104,12 @@ Notes for this board:
 ## First start
 
 1. Put the SD card in **while the device is off and unplugged**. The card is only looked for at start-up.
-2. Switch on. The start picture says "by Ironylabs".
+2. Switch on. The start picture shows the Inkdeck logo and "by Ironylabs".
 3. Open **Wi-Fi** (page 2) and choose **Access point**. The screen shows the hotspot's password and the
    **web page password** (made by the device on a new card and kept in `/config/secrets.toml`).
-4. Join `draftling` from your phone and open `http://192.168.4.1`.
+4. Join `inkdeck` from your phone and open `http://192.168.4.1`.
 5. In **Settings**, add your home Wi-Fi and your time zone (for example `America/New_York`), then restart.
-   From then on, choose **Home network** on the device and open `http://draftling.local`.
+   From then on, choose **Home network** on the device and open `http://inkdeck.local`.
 
 ## Using it
 
@@ -168,16 +160,15 @@ Every feature above has been tested on a T-Deck MAX, except the voice memos.
   reference pictures are out of date because of the new tiles.
 - A keyboard key waking the device from switch-off is not confirmed; the side button works.
 
-Details, design notes and the open points: [DRAFTLING_VARIANT.md](DRAFTLING_VARIANT.md).
-
-Ideas for later: sending PDFs to the device as books, a Wi-Fi setup screen on the device, word count and a
-daily goal, snapshots and a trash folder, weather.
+Design notes: [DRAFTLING_VARIANT.md](DRAFTLING_VARIANT.md) (the development notes, kept under the name the project
+started with). Everything still to do: [TODO.md](TODO.md).
 
 ## Credits and licences
 
 - **[Phone OS](https://github.com/paulwilke/Phone-OS)** by Paul Wilke and the Phone OS contributors: the base
   of this firmware (MIT). Its original README is kept in [docs/PHONE_OS_README.md](docs/PHONE_OS_README.md).
-- **[Draftling](https://github.com/clackups/draftling)** by clackups: the Markdown parser and the EPUB reader (MIT).
+- **[Draftling](https://github.com/clackups/draftling)** by clackups: the inspiration for Inkdeck, and the source of
+  its Markdown parser and EPUB reader (MIT).
 - **[PDF.js](https://github.com/mozilla/pdf.js)** by Mozilla: the PDF preview (Apache-2.0).
 - **Espressif**: the ES8311 codec settings (Apache-2.0). **LilyGO**: the board's pin map (MIT).
 - The display fonts are Adobe's Helvetica bitmap fonts under their own permission notice: Copyright 1984-1989,
@@ -185,7 +176,7 @@ daily goal, snapshots and a trash folder, weather.
   Linotype-Hell AG and/or its subsidiaries.
 
 The repository is under the MIT licence ([LICENSE](LICENSE)). Everything from other projects, with its licence,
-is listed in [THIRD_PARTY.md](THIRD_PARTY.md); how the variant keeps clear of code it may not use is in
+is listed in [THIRD_PARTY.md](THIRD_PARTY.md); how Inkdeck keeps clear of code it may not use is in
 [LICENSING_NOTES.md](LICENSING_NOTES.md).
 
 Not affiliated with LilyGO, Phone OS or Draftling.

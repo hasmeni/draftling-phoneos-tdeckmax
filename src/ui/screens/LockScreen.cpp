@@ -3,6 +3,7 @@
 #include <string>
 
 #include "ui/Fonts.h"
+#include "ui/Logo.h"
 #include "ui/Symbols.h"
 #include "ui/Text.h"
 #include "ui/Wording.h"
@@ -48,6 +49,10 @@ void LockScreen::draw(Display& display, const Rect& area) {
     text::drawCentered(display, body, area, y, line);
     y += body.lineHeight();
   }
+
+  // Inkdeck: the small logo at the foot, where there is room for it below the words.
+  const int logoTop = area.bottom() - logoHeight(LogoSize::Small) - 6;
+  if (logoTop >= y + 8) drawLogo(display, area.x + area.w / 2, logoTop, LogoSize::Small);
 }
 
 SoftKeys LockScreen::keys() { return SoftKeys(); }

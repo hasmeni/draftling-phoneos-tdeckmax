@@ -152,7 +152,7 @@ board::LowVoltageGuard lowVoltageGuard;
 board::LoopStats loopStats;
 uint32_t lastVoltageCheckMs = 0;
 const char* const kBoardName = "T-Deck MAX";   // on the status page and the splash picture
-const char* const kProjectName = "Draftling Phone OS";   // on the splash picture; never shortened, it wraps
+const char* const kProjectName = "Inkdeck";   // the splash picture shows it as the logo (src/ui/Logo.h)
 const char* const kBrandLine = "by Ironylabs";            // under the version on the start-up picture
 
 // What the console asks of the device.

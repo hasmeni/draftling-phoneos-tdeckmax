@@ -595,7 +595,7 @@ var SCHEMA = {form_json};
 // catalog: the login overlay and its messages use these English words, and the real catalog is
 // fetched only after a successful login.
 var FALLBACK = {{
-  'web.title': 'Draftling',
+  'web.title': 'Inkdeck',
   'web.auth.title': 'Password',
   'web.auth.password': 'Web password',
   'web.auth.enter': 'Enter',
@@ -1735,7 +1735,7 @@ function init(state) {{
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        "<title>Draftling</title>",
+        "<title>Inkdeck</title>",
         f"<style>{css}</style>",
         "</head>",
         "<body>",

@@ -208,7 +208,7 @@ inline constexpr KeyDef kKeys[] = {
      "config.web_password.label", "config.web_password.help", "", "secrets"},
     // secrets / [wifi.access_point]
     {"secrets", "wifi.access_point", "ssid", KeyType::String, false, false, Apply::Restart,
-     "draftling", 0, 32, "",
+     "inkdeck", 0, 32, "",
      "config.wifi.access_point.ssid.label", "config.wifi.access_point.ssid.help", "wifi.apSsid", "secrets"},
     {"secrets", "wifi.access_point", "password", KeyType::String, false, true, Apply::Restart,
      "", 0, 63, "",

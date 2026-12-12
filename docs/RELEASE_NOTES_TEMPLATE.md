@@ -1,6 +1,6 @@
-# Draftling Phone OS v{version}
+# Inkdeck v{version}
 
-Writing and reading firmware for the **LilyGO T-Deck MAX** by Ironylabs, built on Phone OS.
+Writing and reading firmware for the **LilyGO T-Deck MAX** by Ironylabs, built on Phone OS and inspired by Draftling.
 What it does: [README](https://github.com/hasmeni/draftling-phoneos-tdeckmax#readme) and the full list of
 functions in [docs/FEATURES.md](https://github.com/hasmeni/draftling-phoneos-tdeckmax/blob/main/docs/FEATURES.md).
 
@@ -9,12 +9,12 @@ functions in [docs/FEATURES.md](https://github.com/hasmeni/draftling-phoneos-tde
 | File | What it is | Flash at |
 |---|---|---|
 | `{name}-merged.bin` | the whole image: bootloader, partition table and firmware. **Use this the first time**, and when coming from another firmware (MCore, Meshtastic, LilyGO's factory image) | `0x0` |
-| `{name}.bin` | the firmware alone, to update a device that already runs Draftling Phone OS | `0x10000` |
+| `{name}.bin` | the firmware alone, to update a device that already runs Inkdeck | `0x10000` |
 | `SHA256SUMS.txt` | checksums of the two images | |
 
 ## Flashing
 
-**Easiest:** the web flasher at [max.mcore.one/draftling.html](https://max.mcore.one/draftling.html), from desktop
+**Easiest:** the web flasher at [max.mcore.one/inkdeck.html](https://max.mcore.one/inkdeck.html), from desktop
 Chrome or Edge. No tools to install.
 
 Connect the T-Deck MAX by USB. If the port does not appear, hold the **BOOT** button while plugging in.
@@ -41,7 +41,7 @@ Flashing keeps the SD card's files: documents, books, calendars and settings liv
 
 - A microSD card formatted **FAT32** with an **MBR** partition table. Put it in with the device **off and unplugged**.
 - On the device: Wi-Fi tile (page 2), **Access point**. The screen shows the hotspot password and the web page
-  password. Join `draftling` and open `http://192.168.4.1`.
+  password. Join `inkdeck` and open `http://192.168.4.1`.
 
 ## About this build
 
@@ -67,5 +67,6 @@ It contains:
 
 Every work with its licence and notice: [THIRD_PARTY.md](https://github.com/hasmeni/draftling-phoneos-tdeckmax/blob/main/THIRD_PARTY.md).
 
-Free and open source; not for sale. Not affiliated with LilyGO, Phone OS or Draftling. Provided as is, without
+Free and open source; not for sale. Inkdeck is its own product, inspired by Draftling; not affiliated with or
+endorsed by LilyGO, Phone OS or Draftling. Provided as is, without
 warranty: flashing firmware is at your own risk.

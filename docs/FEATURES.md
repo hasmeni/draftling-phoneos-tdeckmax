@@ -1,9 +1,9 @@
 # Functions
 
-Everything Draftling Phone OS does, app by app. Back to the [README](../README.md).
+Everything Inkdeck does, app by app. Back to the [README](../README.md).
 
-Marks: **(variant)** was added by Draftling Phone OS; **(Phone OS)** comes from [Phone OS](https://github.com/paulwilke/Phone-OS)
-unchanged and has not been tested again in this variant.
+Marks: **(variant)** was added by Inkdeck; **(Phone OS)** comes from [Phone OS](https://github.com/paulwilke/Phone-OS)
+unchanged and has not been tested again in Inkdeck.
 
 - [Home screen](#home-screen)
 - [Write](#write-variant)
@@ -29,7 +29,9 @@ unchanged and has not been tested again in this variant.
 - Up/Down (`$`/mic) moves the selection, Enter or a tap opens a tile, the dots turn the page.
 - **Lock** (soft key): locks the device. It also locks by itself after 2 minutes without a key.
 - The three keys under the screen work everywhere: Home, Inbox, Compose.
-- The start picture says "by Ironylabs" under the version.
+- The start picture shows the Inkdeck logo (ink drops over a dot-matrix INKDECK and a circuit trace), the board,
+  the version and "by Ironylabs". The same picture stays on the screen while the device is switched off or asleep,
+  and the lock screen shows a small logo at its foot.
 
 ## Write (variant)
 
@@ -114,12 +116,12 @@ project, the documents inside it.
 - Three choices: **Home network**, **Access point**, **Off**. (Phone OS, with variant changes.)
 - **Home network**: up to 4 saved networks, tried in order until one connects. Added from the web page's settings
   or in `/config/secrets.toml`. Networks with a sign-in page (hotels, airports) do not work.
-- **Access point**: the device's own network, named `draftling`, with its password on the screen.
-- The screen shows the network, the hotspot password, the page's address, `http://draftling.local` on a home
+- **Access point**: the device's own network, named `inkdeck`, with its password on the screen.
+- The screen shows the network, the hotspot password, the page's address, `http://inkdeck.local` on a home
   network **(variant)**, and the **web page password (variant)**.
 - **Web page password (variant)**: made by the device on a card that has none (8 characters, no look-alike letters)
   and saved in `/config/secrets.toml`.
-- **mDNS (variant)**: the page answers at `http://draftling.local` on a home network.
+- **mDNS (variant)**: the page answers at `http://inkdeck.local` on a home network.
 - Wi-Fi switches off by itself after the idle time; **it stays on while charging (variant)**.
 - The Wi-Fi tile is always shown **(variant)**.
 
@@ -174,7 +176,7 @@ when they are set up.
 
 ## Web page
 
-Open `http://192.168.4.1` on the hotspot or `http://draftling.local` on a home network, and log in with the web page
+Open `http://192.168.4.1` on the hotspot or `http://inkdeck.local` on a home network, and log in with the web page
 password from the device's Wi-Fi screen. No app, no internet needed. The whole page has the device's black-and-white
 e-ink look **(variant)**.
 

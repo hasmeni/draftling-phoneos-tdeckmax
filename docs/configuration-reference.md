@@ -389,13 +389,13 @@ Takes effect on next start.
 
 | Key | Type | Default | Required | Apply |
 |-----|------|---------|----------|-------|
-| `ssid` | string | `draftling` | no | restart |
+| `ssid` | string | `inkdeck` | no | restart |
 | `password` | string | `—` | no | restart |
 
 #### `ssid`
 
 String, at most 32 characters.
-Default: `draftling`.
+Default: `inkdeck`.
 Takes effect on next start.
 
 #### `password`

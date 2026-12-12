@@ -23,7 +23,7 @@ public:
     WiFi.persistent(false);
     WiFi.setAutoReconnect(false);  // trying again is the controller's business
     WiFi.mode(WIFI_STA);
-    WiFi.setHostname("draftling");
+    WiFi.setHostname("inkdeck");
     WiFi.begin(ssid.c_str(), password.empty() ? nullptr : password.c_str());
   }
   bool beginAccessPoint(const std::string& ssid, const std::string& password) override {
@@ -43,8 +43,8 @@ public:
   board::StationLink stationLink() override {
     const wl_status_t s = WiFi.status();
     if (s == WL_CONNECTED) {
-      // Draftling variant: http://draftling.local/ on the home network, from the first connected reading on.
-      if (!mdns_ && MDNS.begin("draftling")) {
+      // Inkdeck: http://inkdeck.local/ on the home network, from the first connected reading on.
+      if (!mdns_ && MDNS.begin("inkdeck")) {
         MDNS.addService("http", "tcp", 80);
         mdns_ = true;
       }

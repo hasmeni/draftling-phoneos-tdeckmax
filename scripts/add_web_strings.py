@@ -23,7 +23,7 @@ DEVICE = {
 
 WEB = {
     "en": {
-        "web.title": "Draftling",
+        "web.title": "Inkdeck",
         "web.files.rename": "Rename",
         "web.files.new-folder": "New folder",
         "web.files.prompt-rename": "New name (letters, digits, - and _):",
@@ -55,7 +55,7 @@ WEB = {
         "web.write.empty": "This project has no documents yet: + Document makes one.",
     },
     "de": {
-        "web.title": "Draftling",
+        "web.title": "Inkdeck",
         "web.files.rename": "Umbenennen",
         "web.files.new-folder": "Neuer Ordner",
         "web.files.prompt-rename": "Neuer Name (Buchstaben, Ziffern, - und _):",
@@ -87,7 +87,7 @@ WEB = {
         "web.write.empty": "Dieses Projekt hat noch keine Dokumente: + Dokument legt eins an.",
     },
     "fr": {
-        "web.title": "Draftling",
+        "web.title": "Inkdeck",
         "web.files.rename": "Renommer",
         "web.files.new-folder": "Nouveau dossier",
         "web.files.prompt-rename": "Nouveau nom (lettres, chiffres, - et _) :",
@@ -119,7 +119,7 @@ WEB = {
         "web.write.empty": "Ce projet n'a pas encore de document : + Document en crée un.",
     },
     "cs": {
-        "web.title": "Draftling",
+        "web.title": "Inkdeck",
         "web.files.rename": "Přejmenovat",
         "web.files.new-folder": "Nová složka",
         "web.files.prompt-rename": "Nový název (písmena, číslice, - a _):",
@@ -151,7 +151,7 @@ WEB = {
         "web.write.empty": "Projekt zatím nemá dokumenty: + Dokument jeden vytvoří.",
     },
     "sk": {
-        "web.title": "Draftling",
+        "web.title": "Inkdeck",
         "web.files.rename": "Premenovať",
         "web.files.new-folder": "Nový priečinok",
         "web.files.prompt-rename": "Nový názov (písmená, číslice, - a _):",
