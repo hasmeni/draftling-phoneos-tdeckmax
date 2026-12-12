@@ -4,6 +4,10 @@
 keyboard, microSD card). Write Markdown documents, read EPUB books, keep an agenda, and manage your files from
 any phone or computer over Wi-Fi, on a device with no social media and no notifications.
 
+> **Note:** Inkdeck needs a **FAT32**-formatted microSD card in the device. If the card can't be read (for example
+> exFAT), the Write tile says so the first time you open it and offers to format the card. Formatting erases
+> everything on it and needs two confirmations.
+
 Inkdeck is its own product. It was inspired by [Draftling](https://github.com/clackups/draftling), the Markdown
 writerdeck by clackups, and uses Draftling's Markdown parser and EPUB reader (MIT). It is built on
 [Phone OS](https://github.com/paulwilke/Phone-OS) and uses its interface: the tiles, the status bar, the soft keys
